@@ -1,0 +1,110 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#",
+   "geometry": {
+    "@id": "s:GeoCoordinates",
+    "@type": "geo:wktLiteral"
+   },
+   "city": "s:addressLocality",
+   "state": "s:addressRegion",
+   "distance": {
+    "@id": "s:Distance",
+    "@type": "s:QuantitativeValue"
+   },
+   "bearing": {
+    "@type": "s:QuantitativeValue"
+   },
+   "value": {
+    "@id": "s:value"
+   },
+   "unitCode": {
+    "@id": "s:unitCode",
+    "@type": "@id"
+   },
+   "forecastOffice": {
+    "@type": "@id"
+   },
+   "forecastGridData": {
+    "@type": "@id"
+   },
+   "publicZone": {
+    "@type": "@id"
+   },
+   "county": {
+    "@type": "@id"
+   }
+  }
+ ],
+ "id": "https://api.weather.gov/points/18.47,-66.11",
+ "type": "Feature",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   -66.11,
+   18.47
+  ]
+ },
+ "properties": {
+  "@id": "https://api.weather.gov/points/18.47,-66.11",
+  "@type": "wx:Point",
+  "cwa": "SJU",
+  "type": "marine",
+  "forecastOffice": "https://api.weather.gov/offices/SJU",
+  "gridId": "SJU",
+  "gridX": 161,
+  "gridY": 132,
+  "forecast": "https://api.weather.gov/gridpoints/SJU/161,132/forecast",
+  "forecastHourly": "https://api.weather.gov/gridpoints/SJU/161,132/forecast/hourly",
+  "forecastGridData": "https://api.weather.gov/gridpoints/SJU/161,132",
+  "observationStations": "https://api.weather.gov/gridpoints/SJU/161,132/stations",
+  "relativeLocation": {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -66.0637465,
+     18.4045589
+    ]
+   },
+   "properties": {
+    "city": "San Juan",
+    "state": "PR",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 0
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 0
+    }
+   }
+  },
+  "forecastZone": "https://api.weather.gov/zones/forecast/AMZ712",
+  "timeZone": "America/New_York",
+  "radarStation": "TJUA",
+  "astronomicalData": {
+   "sunrise": "2026-12-04T05:42:15-05:00",
+   "sunset": "2026-12-04T16:47:08-05:00",
+   "transit": "2026-12-04T11:14:42-05:00",
+   "civilTwilightBegin": "2026-12-04T05:18:47-05:00",
+   "civilTwilightEnd": "2026-12-04T17:10:36-05:00",
+   "nauticalTwilightBegin": "2026-12-04T04:51:45-05:00",
+   "nauticalTwilightEnd": "2026-12-04T17:37:39-05:00",
+   "astronomicalTwilightBegin": "2026-12-04T04:25:00-05:00",
+   "astronomicalTwilightEnd": "2026-12-04T18:04:24-05:00"
+  },
+  "nwr": {
+   "transmitter": null,
+   "sameCode": null,
+   "areaBroadcast": null,
+   "pointBroadcast": "https://api.weather.gov/points/18.47,-66.11/radio"
+  }
+ }
+}

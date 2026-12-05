@@ -1,0 +1,319 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "Feature",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -157.8524,
+     21.3046
+    ],
+    [
+     -157.8524,
+     21.3269
+    ],
+    [
+     -157.8764,
+     21.3269
+    ],
+    [
+     -157.8764,
+     21.3046
+    ],
+    [
+     -157.8524,
+     21.3046
+    ]
+   ]
+  ]
+ },
+ "properties": {
+  "units": "us",
+  "forecastGenerator": "BaselineForecastGenerator",
+  "generatedAt": "2026-12-04T17:33:04+00:00",
+  "updateTime": "2026-12-04T17:19:10+00:00",
+  "validTimes": "2026-12-04T11:00:00+00:00/P8DT6H",
+  "elevation": {
+   "unitCode": "wmoUnit:m",
+   "value": 17.9832
+  },
+  "periods": [
+   {
+    "number": 1,
+    "name": "Today",
+    "startTime": "2026-12-04T07:00:00-10:00",
+    "endTime": "2026-12-04T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 53
+    },
+    "windSpeed": "12 to 17 mph",
+    "windDirection": "NE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,50/rain_showers,20?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Partly sunny, with a high near 81. Northeast wind 12 to 17 mph, with gusts as high as 24 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
+   },
+   {
+    "number": 2,
+    "name": "Tonight",
+    "startTime": "2026-12-04T18:00:00-10:00",
+    "endTime": "2026-12-05T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 73,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 24
+    },
+    "windSpeed": "22 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20?size=medium",
+    "shortForecast": "Isolated Rain Showers",
+    "detailedForecast": "Isolated rain showers. Partly cloudy, with a low around 73. East northeast wind around 22 mph, with gusts as high as 31 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 3,
+    "name": "Saturday",
+    "startTime": "2026-12-05T06:00:00-10:00",
+    "endTime": "2026-12-05T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 82,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 10
+    },
+    "windSpeed": "24 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/wind_few?size=medium",
+    "shortForecast": "Sunny",
+    "detailedForecast": "Sunny, with a high near 82. East northeast wind around 24 mph, with gusts as high as 35 mph."
+   },
+   {
+    "number": 4,
+    "name": "Saturday Night",
+    "startTime": "2026-12-05T18:00:00-10:00",
+    "endTime": "2026-12-06T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 74,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 11
+    },
+    "windSpeed": "24 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/wind_few?size=medium",
+    "shortForecast": "Mostly Clear",
+    "detailedForecast": "Mostly clear, with a low around 74. East northeast wind around 24 mph, with gusts as high as 35 mph."
+   },
+   {
+    "number": 5,
+    "name": "Sunday",
+    "startTime": "2026-12-06T06:00:00-10:00",
+    "endTime": "2026-12-06T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 82,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 11
+    },
+    "windSpeed": "25 mph",
+    "windDirection": "E",
+    "icon": "https://api.weather.gov/icons/land/day/wind_few?size=medium",
+    "shortForecast": "Sunny",
+    "detailedForecast": "Sunny, with a high near 82. East wind around 25 mph, with gusts as high as 36 mph."
+   },
+   {
+    "number": 6,
+    "name": "Sunday Night",
+    "startTime": "2026-12-06T18:00:00-10:00",
+    "endTime": "2026-12-07T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 73,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 7
+    },
+    "windSpeed": "22 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/wind_few?size=medium",
+    "shortForecast": "Mostly Clear",
+    "detailedForecast": "Mostly clear, with a low around 73. East northeast wind around 22 mph, with gusts as high as 31 mph."
+   },
+   {
+    "number": 7,
+    "name": "Monday",
+    "startTime": "2026-12-07T06:00:00-10:00",
+    "endTime": "2026-12-07T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 82,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 18
+    },
+    "windSpeed": "24 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/wind_sct/rain_showers,20?size=medium",
+    "shortForecast": "Mostly Sunny then Isolated Rain Showers",
+    "detailedForecast": "Isolated rain showers after noon. Mostly sunny, with a high near 82. East northeast wind around 24 mph, with gusts as high as 35 mph. Chance of precipitation is 20%."
+   },
+   {
+    "number": 8,
+    "name": "Monday Night",
+    "startTime": "2026-12-07T18:00:00-10:00",
+    "endTime": "2026-12-08T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 73,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 41
+    },
+    "windSpeed": "22 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,30/rain_showers,40?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Mostly cloudy, with a low around 73. East northeast wind around 22 mph, with gusts as high as 31 mph. Chance of precipitation is 40%."
+   },
+   {
+    "number": 9,
+    "name": "Tuesday",
+    "startTime": "2026-12-08T06:00:00-10:00",
+    "endTime": "2026-12-08T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 32
+    },
+    "windSpeed": "25 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,30/rain_showers,20?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Partly sunny, with a high near 81. East northeast wind around 25 mph, with gusts as high as 36 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 10,
+    "name": "Tuesday Night",
+    "startTime": "2026-12-08T18:00:00-10:00",
+    "endTime": "2026-12-09T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 73,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 31
+    },
+    "windSpeed": "23 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Mostly cloudy, with a low around 73. East northeast wind around 23 mph, with gusts as high as 32 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 11,
+    "name": "Wednesday",
+    "startTime": "2026-12-09T06:00:00-10:00",
+    "endTime": "2026-12-09T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 32
+    },
+    "windSpeed": "23 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,30/wind_bkn?size=medium",
+    "shortForecast": "Scattered Rain Showers then Partly Sunny",
+    "detailedForecast": "Scattered rain showers before noon. Partly sunny, with a high near 81. East northeast wind around 23 mph, with gusts as high as 32 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 12,
+    "name": "Wednesday Night",
+    "startTime": "2026-12-09T18:00:00-10:00",
+    "endTime": "2026-12-10T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 72,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 31
+    },
+    "windSpeed": "25 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Mostly cloudy, with a low around 72. East northeast wind around 25 mph, with gusts as high as 36 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 13,
+    "name": "Thursday",
+    "startTime": "2026-12-10T06:00:00-10:00",
+    "endTime": "2026-12-10T18:00:00-10:00",
+    "isDaytime": true,
+    "temperature": 81,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 32
+    },
+    "windSpeed": "25 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/day/rain_showers,30/wind_bkn?size=medium",
+    "shortForecast": "Scattered Rain Showers then Partly Sunny",
+    "detailedForecast": "Scattered rain showers before noon. Partly sunny, with a high near 81. East northeast wind around 25 mph, with gusts as high as 36 mph. Chance of precipitation is 30%."
+   },
+   {
+    "number": 14,
+    "name": "Thursday Night",
+    "startTime": "2026-12-10T18:00:00-10:00",
+    "endTime": "2026-12-11T06:00:00-10:00",
+    "isDaytime": false,
+    "temperature": 72,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 31
+    },
+    "windSpeed": "25 mph",
+    "windDirection": "ENE",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,20/rain_showers,30?size=medium",
+    "shortForecast": "Scattered Rain Showers",
+    "detailedForecast": "Scattered rain showers. Mostly cloudy, with a low around 72. East northeast wind around 25 mph, with gusts as high as 36 mph. Chance of precipitation is 30%."
+   }
+  ]
+ }
+}

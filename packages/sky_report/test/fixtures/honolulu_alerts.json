@@ -1,0 +1,9 @@
+{
+ "@context": {
+  "@version": "1.1"
+ },
+ "type": "FeatureCollection",
+ "features": [],
+ "title": "Current watches, warnings, and advisories for 21.31 N, 157.86 W",
+ "updated": "2026-12-05T01:03:38+00:00"
+}

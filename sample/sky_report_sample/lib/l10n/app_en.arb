@@ -1,0 +1,90 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Sky Report",
+  "@appTitle": {"description": "Application name, shown in the app bar"},
+
+  "searchHint": "Enter a city",
+  "@searchHint": {"description": "Placeholder in the city search field"},
+  "searchLabel": "City name",
+  "@searchLabel": {"description": "Accessibility label for the search field"},
+  "searchButton": "Search",
+  "clearButton": "Clear search",
+  "refreshButton": "Refresh",
+
+  "emptyTitle": "Search for a city",
+  "emptyBody": "Sun times work anywhere on Earth. Weather comes from the US National Weather Service, so it covers the United States and its territories.",
+
+  "searchingLabel": "Searching for places",
+  "loadingLabel": "Loading report",
+
+  "noResultsTitle": "No place called “{query}”",
+  "@noResultsTitle": {"placeholders": {"query": {"type": "String"}}},
+  "noResultsBody": "Check the spelling, or try adding a state, like “Fairbanks, Alaska”.",
+
+  "pickPlaceTitle": "Which one?",
+  "pickPlaceBody": "{count, plural, =1{1 place matches} other{{count} places match}}",
+  "@pickPlaceBody": {"placeholders": {"count": {"type": "int"}}},
+
+  "offlineTitle": "No connection",
+  "offlineBody": "Check your network and try again.",
+  "errorTitle": "Something went wrong",
+  "retryButton": "Try again",
+
+  "sunSectionTitle": "Sun",
+  "sunriseLabel": "Sunrise",
+  "sunsetLabel": "Sunset",
+  "dayLengthLabel": "Daylight",
+  "solarNoonLabel": "Solar noon",
+  "civilTwilightLabel": "Civil twilight",
+  "dayLengthChangeLonger": "{duration} longer than yesterday",
+  "@dayLengthChangeLonger": {"placeholders": {"duration": {"type": "String"}}},
+  "dayLengthChangeShorter": "{duration} shorter than yesterday",
+  "@dayLengthChangeShorter": {"placeholders": {"duration": {"type": "String"}}},
+  "dayLengthChangeSame": "Same length as yesterday",
+
+  "polarNightTitle": "Polar night",
+  "polarNightBody": "The sun does not rise today.",
+  "midnightSunTitle": "Midnight sun",
+  "midnightSunBody": "The sun does not set today.",
+  "riseOnlyTitle": "Sun rises, does not set",
+  "setOnlyTitle": "Sun sets, does not rise",
+  "sunReturns": "Sun returns {date} at {time}",
+  "@sunReturns": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
+  "firstSunset": "First sunset {date} at {time}",
+  "@firstSunset": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
+
+  "nowSectionTitle": "Now",
+  "feelsLike": "Feels like {temperature}",
+  "@feelsLike": {"placeholders": {"temperature": {"type": "String"}}},
+  "windLabel": "Wind",
+  "humidityLabel": "Humidity",
+  "windCalm": "Calm",
+  "observedAt": "{station} · {time}",
+  "@observedAt": {"placeholders": {"station": {"type": "String"}, "time": {"type": "String"}}},
+
+  "hourlySectionTitle": "Next 24 hours",
+  "dailySectionTitle": "7-day forecast",
+  "alertsSectionTitle": "Alerts",
+  "noAlerts": "No active alerts",
+  "alertCount": "{count, plural, =1{1 active alert} other{{count} active alerts}}",
+  "@alertCount": {"placeholders": {"count": {"type": "int"}}},
+
+  "severityExtreme": "Extreme",
+  "severitySevere": "Severe",
+  "severityModerate": "Moderate",
+  "severityMinor": "Minor",
+  "severityUnknown": "Unknown severity",
+
+  "weatherStaleTitle": "Showing cached weather",
+  "weatherStaleBody": "Last updated {time}.",
+  "@weatherStaleBody": {"placeholders": {"time": {"type": "String"}}},
+  "weatherUnavailableTitle": "Weather unavailable",
+  "weatherOutOfCoverage": "The National Weather Service only covers the United States and its territories. Sun times are still accurate.",
+  "weatherPartial": "Some weather data could not be loaded.",
+
+  "timeZoneLabel": "Times shown in {zone}",
+  "@timeZoneLabel": {"placeholders": {"zone": {"type": "String"}}},
+
+  "attribution": "Weather data from the US National Weather Service. Places from OpenStreetMap."
+}

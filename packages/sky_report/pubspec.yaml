@@ -1,0 +1,19 @@
+name: sky_report
+description: >-
+  Combined on-device sun calculations and US National Weather Service data for
+  a location and date, returned as a single report. Pure Dart, no Flutter.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.3 <4.0.0"
+
+dependencies:
+  daylight: ^3.1.0
+  http: ^1.2.0
+  timezone: ^0.9.4
+
+dev_dependencies:
+  lints: ^4.0.0
+  mocktail: ^1.0.4
+  test: ^1.25.0

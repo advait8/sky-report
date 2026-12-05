@@ -1,0 +1,791 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47860f7da2ec2e42a36b9d28619794007082a70c.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47860f7da2ec2e42a36b9d28619794007082a70c.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.47860f7da2ec2e42a36b9d28619794007082a70c.001.1",
+    "areaDesc": "St Lawrence Island",
+    "geocode": {
+     "SAME": [
+      "002180"
+     ],
+     "UGC": [
+      "AKZ827"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ827"
+    ],
+    "references": [],
+    "sent": "2026-12-04T11:56:00-09:00",
+    "effective": "2026-12-04T11:56:00-09:00",
+    "onset": "2026-12-05T12:00:00-09:00",
+    "expires": "2026-12-05T07:00:00-09:00",
+    "ends": "2026-12-07T09:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Blizzard Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Fairbanks AK",
+    "headline": "Blizzard Warning issued December 4 at 11:56AM AKST until December 7 at 9:00AM AKST by NWS Fairbanks AK",
+    "description": "* WHAT...Blizzard conditions expected. Total snow accumulations 2 to\n4 inches. Winds gusting as high as 50 mph.\n\n* WHERE...St Lawrence Island.\n\n* WHEN...From noon Saturday to 9 AM AKST Monday.\n\n* IMPACTS...Travel may be impacted. Areas of blowing snow could\nsignificantly reduce visibility.\n\n* ADDITIONAL DETAILS...Gusty northeasterly winds as strong as 35 mph\nwill be possible on Saturday before increasing on Sunday to as high\nas 50 mph. Accompanying these stronger winds will be the potential\nfor more widespread snow showers, leading to reduced visibility.",
+    "instruction": "Travel should be restricted to emergencies only. If you must travel,\nhave a winter survival kit with you. If you get stranded, stay with\nyour vehicle.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWWCZ"
+     ],
+     "WMOidentifier": [
+      "WWAK42 PAFG 042056"
+     ],
+     "NWSheadline": [
+      "BLIZZARD WARNING IN EFFECT FROM NOON SATURDAY TO 9 AM AKST MONDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.PAFG.BZ.W.0039.261205T2100Z-261207T1800Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-07T09:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "BZW"
+     ],
+     "NationalWeatherService": [
+      "BZW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.001.1",
+    "areaDesc": "Wind River Mountains East",
+    "geocode": {
+     "SAME": [
+      "056013",
+      "056035"
+     ],
+     "UGC": [
+      "WYZ015"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/WYZ015"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.227aa47a616ae38217aba4f7abc4a680d1e61a17.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.227aa47a616ae38217aba4f7abc4a680d1e61a17.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-04T12:43:00-07:00"
+     }
+    ],
+    "sent": "2026-12-04T18:12:00-07:00",
+    "effective": "2026-12-04T18:12:00-07:00",
+    "onset": "2026-12-04T18:12:00-07:00",
+    "expires": "2026-12-05T07:00:00-07:00",
+    "ends": "2026-12-06T02:00:00-07:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Storm Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Riverton WY",
+    "headline": "Winter Storm Warning issued December 4 at 6:12PM MST until December 6 at 2:00AM MST by NWS Riverton WY",
+    "description": "* WHAT...Heavy snow. Additional snow accumulations between 8 to 16\ninches for most of the range and between 2 to 6 inches for far\nnorthern portions of the range.\n\n* WHERE...Wind River Mountains East.\n\n* WHEN...Until 2 AM MST Sunday.\n\n* IMPACTS...Travel will be very difficult. Moderate to heavy snowfall\nand gusty winds will create hazardous travel conditions through\nSunday morning especially along South Pass.\n\n* ADDITIONAL DETAILS...Total snow accumulations of 6 to 12 inches\nbetween Red Canyon and South Pass along Wyoming Highway 28.",
+    "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWRIW"
+     ],
+     "WMOidentifier": [
+      "WWUS45 KRIW 050112"
+     ],
+     "NWSheadline": [
+      "WINTER STORM WARNING REMAINS IN EFFECT UNTIL 2 AM MST SUNDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CON.KRIW.WS.W.0007.000000T0000Z-261206T0900Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-06T02:00:00-07:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e59e9db1448eda728b1b35393ffa08157289e5dd.005.1,2026-12-04T01:17:00-07:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f3a83a82741a377c271721c36dd202d60e32faeb.001.1,2026-12-04T01:31:00-07:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.753b85d77c6e5edd0b0cc564fcf92b85b717a2d9.002.2,2026-12-03T13:57:00-07:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "WSW"
+     ],
+     "NationalWeatherService": [
+      "WSW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a909c490abbd6ca32f9114b367cef987ad9f96f7.001.1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.5,
+       29.08
+      ],
+      [
+       -81.69,
+       29.32
+      ],
+      [
+       -81.57,
+       29.35
+      ],
+      [
+       -81.42,
+       29.1
+      ],
+      [
+       -81.5,
+       29.08
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a909c490abbd6ca32f9114b367cef987ad9f96f7.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.a909c490abbd6ca32f9114b367cef987ad9f96f7.001.1",
+    "areaDesc": "Lake, FL; Volusia, FL",
+    "geocode": {
+     "SAME": [
+      "012069",
+      "012127"
+     ],
+     "UGC": [
+      "FLC069",
+      "FLC127"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/FLC069",
+     "https://api.weather.gov/zones/county/FLC127"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.18b1546398527cc08f37648334aaf84445a27b45.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.18b1546398527cc08f37648334aaf84445a27b45.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-04T09:56:00-05:00"
+     }
+    ],
+    "sent": "2026-12-04T20:02:00-05:00",
+    "effective": "2026-12-04T20:02:00-05:00",
+    "onset": "2026-12-04T20:02:00-05:00",
+    "expires": "2026-12-05T12:15:00-05:00",
+    "ends": null,
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Observed",
+    "urgency": "Immediate",
+    "event": "Flood Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Melbourne FL",
+    "headline": "Flood Warning issued December 4 at 8:02PM EST by NWS Melbourne FL",
+    "description": "...The Flood Warning continues for the following rivers in Florida...\n\nSt Johns River Near Astor affecting Volusia and Lake Counties.\n\n.Prior heavy rainfall working its way through the basin will cause\nlevels on the St Johns River at Astor to remain steady around 4.3\nfeet into the weekend, declining very slowly through Major Flood\nStage next week.\n\nFor the St. Johns River...including Astor...Major flooding is\nforecast.\n\n* WHAT...Major flooding is occurring and is forecast.\n\n* WHERE...St Johns River near Astor.\n\n* WHEN...Until further notice.\n\n* IMPACTS...At 4.5 feet, Major widespread and long duration flooding\noccurs, with water rescues and evacuations necessary. Most\nlow-lying homes become uninhabitable due to 2 to 3 feet water depth\nin many areas of the community on or near the river. Water reaches\nFront Street south of SR-40. Areas off of Riveredge Drive are\ninaccessible. Water surrounds and enters homes on Riverview Drive\nand Claire Street. Most areas near the Astor Landing Camptround are\ninaccessible due to knee-deep water.\n\n* ADDITIONAL DETAILS...\n- At 7:30 PM EST Friday the stage was 4.3 feet.\n- Bankfull stage is 2.0 feet.\n- Recent Activity...The maximum river stage in the 24 hours ending\nat 7:30 PM EST Friday was 4.3 feet.\n- Forecast...The river will remain steady around 4.3 feet into the\nweekend. The river is forecast to fall to 4.1 feet toward the\nmiddle of next week.\n- Flood stage is 2.3 feet.\n- http://www.weather.gov/safety/flood",
+    "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nMotorists should not attempt to drive around barricades or drive cars\nthrough flooded areas.\n\nCaution is urged when walking near riverbanks.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued Saturday afternoon at 1215 PM EST.",
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "FLSMLB"
+     ],
+     "WMOidentifier": [
+      "WGUS82 KMLB 050102"
+     ],
+     "NWSheadline": [
+      "FLOOD WARNING REMAINS IN EFFECT UNTIL FURTHER NOTICE"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CON.KMLB.FL.W.0003.000000T0000Z-000000T0000Z/"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.14a6990cbc8c67213cd0a99c5b7372cd4ba5354f.001.1,2026-12-03T20:01:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.114ab12782498a206b27f5a6fad0f260dd7daca2.001.1,2026-12-03T09:14:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7c06c94ac6d7ace9716fbb8d8ed5c40c50ad6442.001.1,2026-12-02T20:24:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3c2bc3e1e1e800ae09432b6c48503209e95a58d2.001.1,2026-12-02T08:32:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e81ddbc135b35e0eff591b8d45334ab036268d22.001.1,2026-12-01T19:54:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.064c0cfb7a414a07f3e970360fc5f4faf68958a5.001.1,2026-12-01T09:38:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fe99c6c570b1bd0d31fcd9d5224f7b73d19effff.001.1,2026-11-30T19:40:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.55c3817901c0f2409ffeb27f3b2607b8eccc66a0.001.1,2026-11-30T08:51:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.351fe248656f9e2908ebc24521340cb688f5a034.001.1,2026-11-29T19:32:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.5c940704ccc4384af5a8a892db208f7944836f40.001.1,2026-11-29T08:07:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.52148af34d1613e3ef5de57c5a7bc0037f91ac55.001.1,2026-11-28T20:17:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c23661b7da42faa194eb4a989d298b3524bd6e8f.001.1,2026-11-28T08:13:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a8b9f86051c1c3cde40eab6224dc78b6f63e57f3.001.1,2026-11-27T20:58:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cac35691580e4ec61cd7e1b2f407994064d1fcfd.001.1,2026-11-27T08:41:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f537cd79827e4f5163a84d3c5aa2355c7be8a132.001.1,2026-11-26T20:58:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.82e240d5b7858a33d34a4a130d8fb59232902db1.001.1,2026-11-26T08:42:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.6be948b024539d9f3270d9eda824aece5aa2f8f1.001.1,2026-11-25T20:17:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.23ce338b66c48e1ce0fb61b4048f3580c83c5621.001.1,2026-11-25T14:18:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.17b62b6dee90516ea7f44df3210b619b20573c71.001.1,2026-11-25T09:55:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.28c4062a3308f149a13c423a7560f2e8180b8c56.001.1,2026-11-24T20:20:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.119af361cf604b99253798ad0c48cf7f73e1c851.001.1,2026-11-24T12:02:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9f84f0b4317755805c4da12f16abdc89736a3bf0.001.1,2026-11-24T09:44:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3ed6264d535d6a40e449f2f7c348a09afbc780f9.001.1,2026-11-23T20:43:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.31ca4d615e54940e78db22ddbc4f5b6c4921641a.001.1,2026-11-23T10:09:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.210fe801f12cc676c0bc0f959b77124ec1b45557.001.1,2026-11-22T21:16:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.174cfef71ceee513006d334074aafd07efadfb87.001.1,2026-11-22T14:39:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.74185c6c6e846821cd1efdc5dcd3219524ca7910.001.1,2026-11-22T09:21:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2434f7f90123d06e6e444ba09353499a761ad91c.001.1,2026-11-21T20:21:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f123537d26ba65d70658c49f1da9facd983b6952.001.1,2026-11-21T08:17:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.65767a90ea5c62b0d912efbe1ee365d6f65ec168.001.1,2026-11-21T08:24:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.570c97808765c9f2dc577bf25dbee8aaa4e311b0.001.1,2026-11-21T14:02:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2c5ecb8336c60b4a35d6f2398eabe3c059199f10.001.1,2026-11-20T20:48:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fa681dca1b0af2b347eaaeacebc2443548616032.001.1,2026-11-20T14:25:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9dedf5e8f42d2a618655ea3dd4719cfa2b12288f.001.1,2026-11-20T09:20:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.92471b3a505bfac3a4a6843c0e0510dd6e0bd363.001.1,2026-11-20T05:21:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.333ddd21c28b0ccae81be3ec33c516433ba61d35.001.1,2026-11-19T20:24:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.02833e517451143a4ce6aaa12bda5dfa4f67093c.001.1,2026-11-19T09:02:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.04a217b5394245d862562234f25201c99192752a.001.1,2026-11-19T03:54:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9855a0edbf3fe6de29dab359e27d7423603a4371.001.1,2026-11-18T20:19:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.31dfc4ebe0b6a67ae9713b26d3d90c247d379af1.001.1,2026-11-18T15:13:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.24cbea889b3ad312e5e5ce3fdec4b5c4e89d302e.001.1,2026-11-18T09:14:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.25b7d0dd33439abcafc0f66f30d1a65e9d23c545.001.1,2026-11-17T20:20:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9edc51686030f142841e097165571852187d4062.001.1,2026-11-17T09:19:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.55fde373f401b83bc89a41e5e9f2488270421519.001.1,2026-11-16T20:24:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.148f6fc651e2e0fa33b06fd5151138188eaae724.001.1,2026-11-16T20:17:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e27eb57beffc92f54370789537d10ced314c4130.001.1,2026-11-16T09:49:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.194f0307be2477777e3ffa1e9a3b715c814ba275.001.1,2026-11-15T09:17:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8a512d3c2eec81849723016cc064ff03caa5e74c.001.1,2026-11-15T19:43:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.bec63c30ca2aef1914061195bebb9a26e519d8bd.001.1,2026-11-14T10:14:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.857595aa2a45e296dce61da83545908cf13c839f.001.1,2026-11-14T09:40:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0d52bada16a8405bb381d74d48b5f47124abb83b.001.1,2026-11-14T19:47:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.186f04232826ecc706470a21f19efb20ca82f35f.001.1,2026-11-13T20:21:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c257a163ba9a34435b3a2682162c0d586ebd35d1.001.1,2026-11-13T10:18:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4ef59d32457f355844009fc6a804489f4a4901b9.001.1,2026-11-12T20:58:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c0218479c9cb47f9409b0644c9e2600ae039c28c.001.1,2026-11-12T08:06:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.77e928eff45837bf21c2096869d876897004b858.001.1,2026-11-11T20:34:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.565ab76ad642c089ac96855029c39f195a976025.001.1,2026-11-11T08:46:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.505e8f7bcdba7736f6bbdd92a1fa13719b15a01e.001.1,2026-11-10T19:47:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e107256a42b0530b65688e8f07bafebc7c640d16.001.1,2026-11-10T09:29:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c9cf3f462f33a5e4d6ad2b4caef1b80879d8052b.001.1,2026-11-09T09:16:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4b285fc635ac6e22d5ca2389fc92c65dc81f18f7.001.1,2026-11-09T20:01:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9d2563c5250d1a21cbb48c4c8dde087f4dd19803.001.1,2026-11-09T11:56:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.bf12750626b19b1d585cde97c9dd269cb2998e09.001.1,2026-11-08T10:53:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ace757809a48184dd60d7f2d82ec84e07516b042.001.1,2026-11-08T20:02:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c4e9b7463180799828820dc656b2b7a979cd1513.001.1,2026-11-07T10:46:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ae16e0acc6f7b0eefa87e795d94c4f9a2baf9977.001.1,2026-11-07T20:42:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e89dd61a97e75f450780dba59e2cac0bcf868493.001.1,2026-11-06T20:18:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.162954d898c229455ab1f4ac58f4b1fdb9c473bd.001.1,2026-11-06T09:06:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9ecb9e6c280bf32b944c45968e810b6c816e8b98.001.1,2026-11-05T20:59:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b9ddac0abc544c5a3f9ff043039cf44978303462.001.1,2026-11-05T15:03:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3d2f33dac715712aa491c823d6305ab099ad6b07.001.1,2026-11-05T09:29:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.db9bdc5fd81c4b5838a223e872a9220db91c3825.001.1,2026-11-04T21:03:00-05:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "FLS"
+     ],
+     "NationalWeatherService": [
+      "FLW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e1406b5f5eb517a70631fff4a9e1346db77dec.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e1406b5f5eb517a70631fff4a9e1346db77dec.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.73e1406b5f5eb517a70631fff4a9e1346db77dec.001.1",
+    "areaDesc": "Renville; Bottineau; Rolette; McHenry; Pierce; Mercer; Oliver; Sheridan; Wells; Foster; Burleigh; Kidder; Stutsman; Hettinger; Grant; Adams; Emmons; Logan; La Moure; McIntosh; Dickey; Central and Southern Ward/Minot Area; Western McLean; Eastern McLean; Western Morton; Eastern Morton; Western Sioux; Eastern Sioux",
+    "geocode": {
+     "SAME": [
+      "038075",
+      "038009",
+      "038079",
+      "038049",
+      "038069",
+      "038057",
+      "038065",
+      "038083",
+      "038103",
+      "038031",
+      "038015",
+      "038043",
+      "038093",
+      "038041",
+      "038037",
+      "038001",
+      "038029",
+      "038047",
+      "038045",
+      "038051",
+      "038021",
+      "038101",
+      "038055",
+      "038059",
+      "038085"
+     ],
+     "UGC": [
+      "NDZ003",
+      "NDZ004",
+      "NDZ005",
+      "NDZ012",
+      "NDZ013",
+      "NDZ019",
+      "NDZ020",
+      "NDZ022",
+      "NDZ023",
+      "NDZ025",
+      "NDZ035",
+      "NDZ036",
+      "NDZ037",
+      "NDZ041",
+      "NDZ042",
+      "NDZ044",
+      "NDZ046",
+      "NDZ047",
+      "NDZ048",
+      "NDZ050",
+      "NDZ051",
+      "NDZ056",
+      "NDZ057",
+      "NDZ058",
+      "NDZ059",
+      "NDZ060",
+      "NDZ061",
+      "NDZ062"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/NDZ003",
+     "https://api.weather.gov/zones/forecast/NDZ004",
+     "https://api.weather.gov/zones/forecast/NDZ005",
+     "https://api.weather.gov/zones/forecast/NDZ012",
+     "https://api.weather.gov/zones/forecast/NDZ013",
+     "https://api.weather.gov/zones/forecast/NDZ019",
+     "https://api.weather.gov/zones/forecast/NDZ020",
+     "https://api.weather.gov/zones/forecast/NDZ022",
+     "https://api.weather.gov/zones/forecast/NDZ023",
+     "https://api.weather.gov/zones/forecast/NDZ025",
+     "https://api.weather.gov/zones/forecast/NDZ035",
+     "https://api.weather.gov/zones/forecast/NDZ036",
+     "https://api.weather.gov/zones/forecast/NDZ037",
+     "https://api.weather.gov/zones/forecast/NDZ041",
+     "https://api.weather.gov/zones/forecast/NDZ042",
+     "https://api.weather.gov/zones/forecast/NDZ044",
+     "https://api.weather.gov/zones/forecast/NDZ046",
+     "https://api.weather.gov/zones/forecast/NDZ047",
+     "https://api.weather.gov/zones/forecast/NDZ048",
+     "https://api.weather.gov/zones/forecast/NDZ050",
+     "https://api.weather.gov/zones/forecast/NDZ051",
+     "https://api.weather.gov/zones/forecast/NDZ056",
+     "https://api.weather.gov/zones/forecast/NDZ057",
+     "https://api.weather.gov/zones/forecast/NDZ058",
+     "https://api.weather.gov/zones/forecast/NDZ059",
+     "https://api.weather.gov/zones/forecast/NDZ060",
+     "https://api.weather.gov/zones/forecast/NDZ061",
+     "https://api.weather.gov/zones/forecast/NDZ062"
+    ],
+    "references": [],
+    "sent": "2026-12-04T19:12:00-06:00",
+    "effective": "2026-12-04T19:12:00-06:00",
+    "onset": "2026-12-04T19:12:00-06:00",
+    "expires": "2026-12-05T01:00:00-06:00",
+    "ends": null,
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Observed",
+    "urgency": "Expected",
+    "event": "Special Weather Statement",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Bismarck ND",
+    "headline": "Special Weather Statement issued December 4 at 7:12PM CST by NWS Bismarck ND",
+    "description": "A light wintry mix of freezing rain and snow is expected to\nspread from southwest to northeast across parts of western into\ncentral North Dakota from early Saturday morning into the\nafternoon. Precipitation may start out as light freezing rain,\nthen transition to a freezing rain and snow mix, then transition\nto all snow. Although both freezing rain and snow accumulations\nare expected to be quite light, some slippery spots on sidewalks\nand roads will be possible. Allow extra time for travel on\nSaturday, and check the latest road conditions before setting out.",
+    "instruction": null,
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "SPSBIS"
+     ],
+     "WMOidentifier": [
+      "WWUS83 KBIS 050112"
+     ],
+     "NWSheadline": [
+      "A LIGHT WINTRY MIX EXPECTED ACROSS PARTS OF WESTERN AND CENTRAL NORTH DAKOTA EARLY SATURDAY MORNING THROUGH THE AFTERNOON"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "SPS"
+     ],
+     "NationalWeatherService": [
+      "SPS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.018.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.018.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.d0e613455d8a6b8aca7d353aca0334d8ba0239d6.018.1",
+    "areaDesc": "Northeast Johnson County",
+    "geocode": {
+     "SAME": [
+      "056019"
+     ],
+     "UGC": [
+      "WYZ010"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/WYZ010"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.227aa47a616ae38217aba4f7abc4a680d1e61a17.018.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.227aa47a616ae38217aba4f7abc4a680d1e61a17.018.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-04T12:43:00-07:00"
+     }
+    ],
+    "sent": "2026-12-04T18:12:00-07:00",
+    "effective": "2026-12-04T18:12:00-07:00",
+    "onset": "2026-12-05T05:00:00-07:00",
+    "expires": "2026-12-05T07:00:00-07:00",
+    "ends": "2026-12-06T08:00:00-07:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Riverton WY",
+    "headline": "Winter Weather Advisory issued December 4 at 6:12PM MST until December 6 at 8:00AM MST by NWS Riverton WY",
+    "description": "* WHAT...Snow expected. Total snow accumulations between 2 and 4\ninches. North wind gusting 25 to 40 mph Saturday afternoon and\nnight.\n\n* WHERE...Northeast Johnson County.\n\n* WHEN...From 5 AM Saturday to 8 AM MST Sunday.\n\n* IMPACTS...Plan on slippery road conditions and reduced visibility\ndue to blowing snow.\n\n* ADDITIONAL DETAILS...The heaviest snow falls between 5 AM and 5 PM\nSaturday.",
+    "instruction": "Slow down and use caution while traveling. The latest road conditions\nfor the state you are calling from can be obtained by calling 5 1 1.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWRIW"
+     ],
+     "WMOidentifier": [
+      "WWUS45 KRIW 050112"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 5 AM SATURDAY TO 8 AM MST SUNDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.KRIW.WW.Y.0025.261205T1200Z-261206T1500Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-06T08:00:00-07:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e59e9db1448eda728b1b35393ffa08157289e5dd.010.1,2026-12-04T01:17:00-07:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f3a83a82741a377c271721c36dd202d60e32faeb.018.1,2026-12-04T01:31:00-07:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9b0aa12cfe3374e3eeb2df7838e414d9d389476.002.1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -89.44,
+       34.66
+      ],
+      [
+       -89.1,
+       34.66
+      ],
+      [
+       -89.12,
+       34.46
+      ],
+      [
+       -89.25,
+       34.34
+      ],
+      [
+       -89.44,
+       34.41
+      ],
+      [
+       -89.44,
+       34.66
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9b0aa12cfe3374e3eeb2df7838e414d9d389476.002.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.f9b0aa12cfe3374e3eeb2df7838e414d9d389476.002.1",
+    "areaDesc": "Lafayette, MS; Marshall, MS; Union, MS",
+    "geocode": {
+     "SAME": [
+      "028071",
+      "028093",
+      "028145"
+     ],
+     "UGC": [
+      "MSC071",
+      "MSC093",
+      "MSC145"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/MSC071",
+     "https://api.weather.gov/zones/county/MSC093",
+     "https://api.weather.gov/zones/county/MSC145"
+    ],
+    "references": [],
+    "sent": "2026-12-04T19:05:00-06:00",
+    "effective": "2026-12-04T19:05:00-06:00",
+    "onset": "2026-12-04T19:05:00-06:00",
+    "expires": "2026-12-05T07:15:00-06:00",
+    "ends": "2026-12-05T18:00:00-06:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Minor",
+    "certainty": "Observed",
+    "urgency": "Expected",
+    "event": "Flood Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Memphis TN",
+    "headline": "Flood Advisory issued December 4 at 7:05PM CST until December 5 at 6:00PM CST by NWS Memphis TN",
+    "description": "...The National Weather Service in Memphis has issued a Flood\nAdvisory for the following rivers in Tennessee...Mississippi...\n\nObion River near Obion affecting Gibson, Dyer and Obion Counties.\n\nLittle Tallahatchie Canal at Etta affecting Union, Lafayette and\nMarshall Counties.\n\nFor the Obion River...including Martin, Obion, Bogota...elevated\nriver levels are forecast.\nFor the Little Tallahatchie River...including Etta...elevated river\nlevels are forecast.\n\n* WHAT...Flooding caused by excessive rainfall is expected.\n\n* WHERE...Little Tallahatchie Canal at Etta.\n\n* WHEN...From this evening to Saturday evening.\n\n* ADDITIONAL DETAILS...\n- At 6:00 PM CST Friday the stage was 22.0 feet.\n- Bankfull stage is 20.0 feet.\n- Forecast...The river is expected to rise to a crest of 22.0 feet\njust after midnight tonight.\n- Action stage is 20.0 feet.\n- Flood stage is 25.0 feet.\n- http://www.weather.gov/safety/flood",
+    "instruction": "If you encounter a flooded roadway, turn around and find an\nalternative route.\n\nAdditional information is available at weather.gov/memphis.\n\nThe next statement will be issued Saturday morning at 715 AM CST.",
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "FLSMEG"
+     ],
+     "WMOidentifier": [
+      "WGUS84 KMEG 050105"
+     ],
+     "NWSheadline": [
+      "FLOOD ADVISORY IN EFFECT FROM THIS EVENING TO SATURDAY EVENING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.NEW.KMEG.FL.Y.0002.261205T0105Z-261206T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-05T18:00:00-06:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "FLY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.50411a2f440a0fe239533d2936edd971e1b60b90.014.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.50411a2f440a0fe239533d2936edd971e1b60b90.014.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.50411a2f440a0fe239533d2936edd971e1b60b90.014.1",
+    "areaDesc": "Southwest of Saint Lawrence Island from 15 to 100 NM",
+    "geocode": {
+     "SAME": [
+      "058851"
+     ],
+     "UGC": [
+      "PKZ851"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/PKZ851"
+    ],
+    "references": [],
+    "sent": "2026-12-04T15:57:12-09:00",
+    "effective": "2026-12-04T15:49:00-09:00",
+    "onset": "2026-12-04T15:00:00-09:00",
+    "expires": "2026-12-05T06:00:00-09:00",
+    "ends": "2026-12-05T17:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Minor",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Small Craft Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Fairbanks AK",
+    "headline": "Small Craft Advisory issued December 4 at 3:49PM AKST until December 5 at 5:00PM AKST by NWS Fairbanks AK",
+    "description": "Northwestern Alaska Coastal Waters out 100 NM\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent the average of the highest one-\nthird of the combined wind-wave and swell height.\n\n.TONIGHT...NE winds 25 kt. Seas 8 ft.\n.SAT...NE winds 30 kt. Seas 10 ft.\n.SAT NIGHT...NE winds 30 kt. Seas 12 ft.\n.SUN...NE winds 30 kt. Seas 14 ft.\n.SUN NIGHT...NE winds 35 kt. Seas 14 ft. Moderate freezing spray.\n.MON...N winds 30 kt. Seas 14 ft. Moderate freezing spray.\n.MON NIGHT...N winds 30 kt. Seas 12 ft. Snow. Moderate freezing\nspray.\n.TUE...N winds 25 kt. Seas 10 ft.\n.WED...N winds 20 kt. Seas 4 ft.",
+    "instruction": null,
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "CWFWCZ"
+     ],
+     "WMOidentifier": [
+      "FZAK52 PAFG 050049"
+     ],
+     "NWSheadline": [
+      "SMALL CRAFT ADVISORY IN EFFECT THROUGH SATURDAY AFTERNOON"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.NEW.PAFG.SC.Y.8965.261205T0000Z-261206T0200Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-05T17:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "SCY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0-KEEPALIVE-36118",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0-KEEPALIVE-36118",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0-KEEPALIVE-36118",
+    "areaDesc": "Montgomery",
+    "geocode": {
+     "SAME": [
+      "024031"
+     ],
+     "UGC": [
+      "MDC031"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/MDC031"
+    ],
+    "references": [],
+    "sent": "2026-12-05T01:03:32+00:00",
+    "effective": "2026-12-05T01:03:32+00:00",
+    "onset": null,
+    "expires": "2026-12-05T01:13:32+00:00",
+    "ends": null,
+    "status": "Test",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Unknown",
+    "certainty": "Unknown",
+    "urgency": "Unknown",
+    "event": "Test Message",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS",
+    "headline": null,
+    "description": "Monitoring message only. Please disregard.",
+    "instruction": "Monitoring message only. Please disregard.",
+    "response": "None",
+    "note": "This is only a test for monitoring of vital dissemination systems.",
+    "parameters": {
+     "AWIPSidentifier": [
+      "KEPWBC"
+     ],
+     "WMOidentifier": [
+      "NZUS91 KWBC 050103"
+     ],
+     "BLOCKCHANNEL": [
+      "CMAS",
+      "EAS",
+      "NWEM"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "TST"
+     ]
+    }
+   }
+  }
+ ],
+ "title": "Mixed-severity active alerts (recorded fixture)",
+ "updated": "2026-12-05T01:13:08+00:00"
+}

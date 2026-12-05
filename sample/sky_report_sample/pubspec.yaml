@@ -1,0 +1,35 @@
+name: sky_report_sample
+description: >-
+  Single-screen sample app for the sky_report package: enter a city and
+  see every piece of sun and weather data the package returns.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.3 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cached_network_image: ^3.4.1
+  material_ui: ^1.12.0
+  flutter_bloc: ^8.1.6
+  go_router: ^14.6.1
+  http: ^1.2.0
+  intl: any
+  sky_report:
+    path: ../../packages/sky_report
+
+dev_dependencies:
+  bloc_test: ^9.1.7
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  generate: true

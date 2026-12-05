@@ -1,0 +1,199 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#",
+   "geometry": {
+    "@id": "s:GeoCoordinates",
+    "@type": "geo:wktLiteral"
+   },
+   "city": "s:addressLocality",
+   "state": "s:addressRegion",
+   "distance": {
+    "@id": "s:Distance",
+    "@type": "s:QuantitativeValue"
+   },
+   "bearing": {
+    "@type": "s:QuantitativeValue"
+   },
+   "value": {
+    "@id": "s:value"
+   },
+   "unitCode": {
+    "@id": "s:unitCode",
+    "@type": "@id"
+   },
+   "forecastOffice": {
+    "@type": "@id"
+   },
+   "forecastGridData": {
+    "@type": "@id"
+   },
+   "publicZone": {
+    "@type": "@id"
+   },
+   "county": {
+    "@type": "@id"
+   },
+   "observationStations": {
+    "@container": "@list",
+    "@type": "@id"
+   }
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/stations/TJSJ",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -66,
+     18.45
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/TJSJ",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 3.048
+    },
+    "stationIdentifier": "TJSJ",
+    "name": "San Juan, Luis Munoz Marin International Airport",
+    "timeZone": "America/Puerto_Rico",
+    "provider": "OTHER-MTR",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 12206.665583626
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 100
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/AMZ712"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/TJPS",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -66.56667,
+     18.01667
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/TJPS",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 7.9248
+    },
+    "stationIdentifier": "TJPS",
+    "name": "Ponce, Mercedita Airport",
+    "timeZone": "America/Puerto_Rico",
+    "provider": "OTHER-MTR",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 69498.439407879
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 223
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/PRZ007",
+    "county": "https://api.weather.gov/zones/county/PRC113",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/PRZ014"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/TJBQ",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.13333,
+     18.5
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/TJBQ",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 71.9328
+    },
+    "stationIdentifier": "TJBQ",
+    "name": "Aquadilla, Rafael Hernandez Airport",
+    "timeZone": "America/Puerto_Rico",
+    "provider": "OTHER-MTR",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 107572.07558369
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 271
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/PRZ008",
+    "county": "https://api.weather.gov/zones/county/PRC005",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/PRZ016"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/TIST",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -64.9734,
+     18.3373
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/TIST",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 7.0104
+    },
+    "stationIdentifier": "TIST",
+    "name": "King Airport, St. Thomas",
+    "timeZone": "America/St_Thomas",
+    "provider": "OTHER-MTR",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 121221.14856989
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 96
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/VIZ001",
+    "county": "https://api.weather.gov/zones/county/VIC030",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/VIZ001"
+   }
+  }
+ ],
+ "observationStations": [
+  "https://api.weather.gov/stations/TJSJ",
+  "https://api.weather.gov/stations/TJPS",
+  "https://api.weather.gov/stations/TJBQ",
+  "https://api.weather.gov/stations/TIST"
+ ],
+ "pagination": {
+  "next": "https://api.weather.gov/stations?id%5B0%5D=TIST&id%5B1%5D=TISX&id%5B2%5D=TJBQ&id%5B3%5D=TJMZ&id%5B4%5D=TJPS&id%5B5%5D=TJSJ&cursor=eyJzIjo1MDB9"
+ }
+}

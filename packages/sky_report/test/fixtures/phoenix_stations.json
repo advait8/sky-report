@@ -1,0 +1,201 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#",
+   "geometry": {
+    "@id": "s:GeoCoordinates",
+    "@type": "geo:wktLiteral"
+   },
+   "city": "s:addressLocality",
+   "state": "s:addressRegion",
+   "distance": {
+    "@id": "s:Distance",
+    "@type": "s:QuantitativeValue"
+   },
+   "bearing": {
+    "@type": "s:QuantitativeValue"
+   },
+   "value": {
+    "@id": "s:value"
+   },
+   "unitCode": {
+    "@id": "s:unitCode",
+    "@type": "@id"
+   },
+   "forecastOffice": {
+    "@type": "@id"
+   },
+   "forecastGridData": {
+    "@type": "@id"
+   },
+   "publicZone": {
+    "@type": "@id"
+   },
+   "county": {
+    "@type": "@id"
+   },
+   "observationStations": {
+    "@container": "@list",
+    "@type": "@id"
+   }
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/stations/KPHX",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -112.003465,
+     33.427799
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/KPHX",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 339.852
+    },
+    "stationIdentifier": "KPHX",
+    "name": "Phoenix, Phoenix Sky Harbor International Airport",
+    "timeZone": "America/Phoenix",
+    "provider": "ASOS-HFM",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 6970.0391078854
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 113
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/AZZ543",
+    "county": "https://api.weather.gov/zones/county/AZC013",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/AZZ132"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/KGEU",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -112.29528,
+     33.52722
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/KGEU",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 324.9168
+    },
+    "stationIdentifier": "KGEU",
+    "name": "Glendale, Glendale Municipal Airport",
+    "timeZone": "America/Phoenix",
+    "provider": "OTHER-MTR",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 22269.179961556
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 291
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/AZZ544",
+    "county": "https://api.weather.gov/zones/county/AZC013",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/AZZ132"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/KSDL",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -111.92316,
+     33.61235
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/KSDL",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 435.864
+    },
+    "stationIdentifier": "KSDL",
+    "name": "Scottsdale Airport",
+    "timeZone": "America/Phoenix",
+    "provider": "ASOS-HFM",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 22459.562388409
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 37
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/AZZ546",
+    "county": "https://api.weather.gov/zones/county/AZC013",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/AZZ132"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/stations/KDVT",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -112.06618,
+     33.69026
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/stations/KDVT",
+    "@type": "wx:ObservationStation",
+    "elevation": {
+     "unitCode": "wmoUnit:m",
+     "value": 452.9328
+    },
+    "stationIdentifier": "KDVT",
+    "name": "Phoenix, Phoenix-Deer Valley Municipal Airport",
+    "timeZone": "America/Phoenix",
+    "provider": "ASOS-HFM",
+    "subProvider": "",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 26377.951322029
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 1
+    },
+    "forecast": "https://api.weather.gov/zones/forecast/AZZ542",
+    "county": "https://api.weather.gov/zones/county/AZC013",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/AZZ132"
+   }
+  }
+ ],
+ "observationStations": [
+  "https://api.weather.gov/stations/KPHX",
+  "https://api.weather.gov/stations/KGEU",
+  "https://api.weather.gov/stations/KSDL",
+  "https://api.weather.gov/stations/KDVT"
+ ],
+ "pagination": {
+  "next": "https://api.weather.gov/stations?id%5B0%5D=A39&id%5B1%5D=AP277&id%5B2%5D=AP423&id%5B3%5D=AP492&id%5B4%5D=BTTC1&id%5B5%5D=C2353&id%5B6%5D=FHCC1&id%5B7%5D=KA39&id%5B8%5D=KBLH&id%5B9%5D=KBXK&id%5B10%5D=KCGZ&id%5B11%5D=KCHD&id%5B12%5D=KDVT&id%5B13%5D=KFFZ&id%5B14%5D=KGEU&id%5B15%5D=KGXF&id%5B16%5D=KGYR&id%5B17%5D=KIPL&id%5B18%5D=KIWA&id%5B19%5D=KLUF&id%5B20%5D=KNJK&id%5B21%5D=KNYL&id%5B22%5D=KPHX&id%5B23%5D=KSDL&id%5B24%5D=LTHC1&id%5B25%5D=MATW&id%5B26%5D=MAWA&id%5B27%5D=QCAC1&id%5B28%5D=QGLA3&id%5B29%5D=QHQA3&id%5B30%5D=QHTA3&id%5B31%5D=RVYC1&id%5B32%5D=SWLC1&id%5B33%5D=TR439&id%5B34%5D=TS164&id%5B35%5D=TS917&id%5B36%5D=TTBA3&cursor=eyJzIjo1MDB9"
+ }
+}

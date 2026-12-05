@@ -1,0 +1,7 @@
+# Dart
+.dart_tool/
+.packages
+build/
+
+# A library should not pin its dependents' versions.
+pubspec.lock
