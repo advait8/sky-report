@@ -60,8 +60,7 @@ DateTime? asUtcDateTime(Object? value) {
 ///
 /// Shape: `{"unitCode": "wmoUnit:degC", "value": 6}`, where `value` is
 /// very often null.
-double? quantityValue(Object? quantity) =>
-    asDouble(asMap(quantity)?['value']);
+double? quantityValue(Object? quantity) => asDouble(asMap(quantity)?['value']);
 
 /// Reads the `unitCode` out of an NWS unit-tagged quantity object.
 String? quantityUnit(Object? quantity) =>

@@ -105,10 +105,9 @@ void main() {
     test('non-finite and out-of-range coordinates are rejected', () {
       expect(() => SkyLocation(lat: double.nan, lon: 0),
           throwsA(isA<ArgumentError>()));
-      expect(() => SkyLocation(lat: 91, lon: 0),
-          throwsA(isA<ArgumentError>()));
-      expect(() => SkyLocation(lat: 0, lon: 181),
-          throwsA(isA<ArgumentError>()));
+      expect(() => SkyLocation(lat: 91, lon: 0), throwsA(isA<ArgumentError>()));
+      expect(
+          () => SkyLocation(lat: 0, lon: 181), throwsA(isA<ArgumentError>()));
     });
   });
 

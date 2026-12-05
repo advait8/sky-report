@@ -89,7 +89,6 @@ class SkyLocation {
   int get hashCode => Object.hash(lat, lon, name, timeZone);
 
   @override
-  String toString() =>
-      'SkyLocation(${name ?? 'unnamed'} $coordinateKey'
+  String toString() => 'SkyLocation(${name ?? 'unnamed'} $coordinateKey'
       '${timeZone == null ? '' : ' $timeZone'})';
 }

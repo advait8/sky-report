@@ -24,8 +24,7 @@
 /// in the location's own zone rather than the device's.
 library sky_report;
 
-export 'src/cache/sky_cache.dart'
-    show CachedEntry, SkyCache, kMaxStaleAge;
+export 'src/cache/sky_cache.dart' show CachedEntry, SkyCache, kMaxStaleAge;
 export 'src/errors.dart'
     show
         HttpStatusError,
@@ -35,8 +34,7 @@ export 'src/errors.dart'
         PartialFailureError,
         SkyError,
         TimeoutError;
-export 'src/models/sky_location.dart'
-    show SkyLocation, kCoordinatePrecision;
+export 'src/models/sky_location.dart' show SkyLocation, kCoordinatePrecision;
 export 'src/models/sky_report.dart' show SkyReport;
 export 'src/models/sun_day.dart' show SunDay, SunDayKind;
 export 'src/models/weather.dart'

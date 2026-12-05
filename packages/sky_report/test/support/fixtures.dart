@@ -78,8 +78,7 @@ class FakeNws {
 
   /// Queued responses keyed by a substring of the request path. Each entry
   /// is consumed once, so `[503, 200]` models "fails once, then works".
-  final Map<String, List<FakeResponse>> queued =
-      <String, List<FakeResponse>>{};
+  final Map<String, List<FakeResponse>> queued = <String, List<FakeResponse>>{};
 
   /// Paths that should always fail with a transport error.
   final Set<String> offlinePaths = <String>{};
@@ -93,9 +92,8 @@ class FakeNws {
   }
 
   /// Number of requests whose path contains [match].
-  int countFor(String match) => requests
-      .where((http.Request r) => r.url.path.contains(match))
-      .length;
+  int countFor(String match) =>
+      requests.where((http.Request r) => r.url.path.contains(match)).length;
 
   /// The first request whose path contains [match], or null.
   http.Request? firstFor(String match) {

@@ -23,7 +23,8 @@ String localHhmm(DateTime utc, double lat, double lon) {
 }
 
 /// Matches a [Duration] within [tolerance].
-Matcher closeToDuration(Duration expected, Duration tolerance) => predicate<Duration>(
+Matcher closeToDuration(Duration expected, Duration tolerance) =>
+    predicate<Duration>(
       (Duration actual) => (actual - expected).abs() <= tolerance,
       'within $tolerance of $expected',
     );
@@ -50,8 +51,7 @@ void main() {
       expect(sun.dayLength, Duration.zero);
     });
 
-    test('next sunrise after the 2026 polar night is in late January 2027',
-        () {
+    test('next sunrise after the 2026 polar night is in late January 2027', () {
       final sun = calculatorFor(utqiagvik.$1, utqiagvik.$2)
           .forDate(DateTime.utc(2026, 12, 4));
 
@@ -239,10 +239,12 @@ void main() {
 
       expect(sun.kind, SunDayKind.normal);
       expect(sun.sunset!.isAfter(sun.sunrise!), isTrue);
-      expect(sun.dayLength, closeToDuration(
-        const Duration(hours: 11, minutes: 20),
-        const Duration(minutes: 5),
-      ));
+      expect(
+          sun.dayLength,
+          closeToDuration(
+            const Duration(hours: 11, minutes: 20),
+            const Duration(minutes: 5),
+          ));
 
       final rise = toZone(sun.sunrise!, 'Pacific/Guam');
       final set = toZone(sun.sunset!, 'Pacific/Guam');
@@ -291,8 +293,8 @@ void main() {
         pagoPago,
         honolulu,
       ]) {
-        final sun = calculatorFor(town.$1, town.$2)
-            .forDate(DateTime.utc(2026, 12, 21));
+        final sun =
+            calculatorFor(town.$1, town.$2).forDate(DateTime.utc(2026, 12, 21));
         expect(sun.solarNoon!.isAfter(sun.sunrise!), isTrue,
             reason: 'at ${town.$1},${town.$2}');
         expect(sun.solarNoon!.isBefore(sun.sunset!), isTrue,

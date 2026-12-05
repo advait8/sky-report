@@ -131,8 +131,7 @@ class SunDay {
         orElse: () => SunDayKind.normal,
       ),
       dayLength: Duration(milliseconds: json['dayLengthMs'] as int),
-      dayLengthChange:
-          Duration(milliseconds: json['dayLengthChangeMs'] as int),
+      dayLengthChange: Duration(milliseconds: json['dayLengthChangeMs'] as int),
       sunrise: parse('sunrise'),
       sunset: parse('sunset'),
       civilDawn: parse('civilDawn'),
@@ -159,8 +158,17 @@ class SunDay {
       other.nextSunset == nextSunset;
 
   @override
-  int get hashCode => Object.hash(date, kind, sunrise, sunset, civilDawn,
-      civilDusk, solarNoon, dayLength, dayLengthChange, nextSunrise,
+  int get hashCode => Object.hash(
+      date,
+      kind,
+      sunrise,
+      sunset,
+      civilDawn,
+      civilDusk,
+      solarNoon,
+      dayLength,
+      dayLengthChange,
+      nextSunrise,
       nextSunset);
 
   @override

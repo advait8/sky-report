@@ -1,9 +1,19 @@
 name: sky_report
 description: >-
-  Combined on-device sun calculations and US National Weather Service data for
-  a location and date, returned as a single report. Pure Dart, no Flutter.
+  Sunrise, sunset and day length worldwide, with US National Weather Service
+  forecasts, observations and alerts in one report. Handles polar night and
+  midnight sun. Pure Dart.
 version: 0.1.0
-publish_to: none
+
+repository: https://github.com/advait8/sky-report
+issue_tracker: https://github.com/advait8/sky-report/issues
+documentation: https://github.com/advait8/sky-report/tree/main/packages/sky_report#readme
+
+topics:
+  - weather
+  - sunrise-sunset
+  - nws
+  - astronomy
 
 environment:
   sdk: ">=3.5.3 <4.0.0"

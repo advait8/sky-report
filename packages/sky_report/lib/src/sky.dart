@@ -149,7 +149,8 @@ class Sky {
 
     // Started before any await so all four are genuinely in flight at
     // once; /points has already resolved, which is what they depend on.
-    final dailyFuture = _attempt(() => _forecast(points.forecastUrl, 'daily:$key'));
+    final dailyFuture =
+        _attempt(() => _forecast(points.forecastUrl, 'daily:$key'));
     final hourlyFuture =
         _attempt(() => _forecast(points.forecastHourlyUrl, 'hourly:$key'));
     final observationFuture = _attempt(() => _observation(points, key));
@@ -177,8 +178,8 @@ class Sky {
       );
     }
 
-    final fromCache = pointsFromCache ||
-        attempts.any((_Attempt<Object?> a) => a.fromCache);
+    final fromCache =
+        pointsFromCache || attempts.any((_Attempt<Object?> a) => a.fromCache);
 
     return WeatherResult(
       status: fromCache ? WeatherStatus.stale : WeatherStatus.fresh,

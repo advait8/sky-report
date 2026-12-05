@@ -48,7 +48,9 @@ class SolarPosition {
 
     final latRad = _radians(latitude);
     final cosZenith = math.sin(latRad) * math.sin(declination) +
-        math.cos(latRad) * math.cos(declination) * math.cos(_radians(hourAngle));
+        math.cos(latRad) *
+            math.cos(declination) *
+            math.cos(_radians(hourAngle));
     final clamped = cosZenith.clamp(-1.0, 1.0);
     return 90.0 - _degreesOf(math.acos(clamped));
   }
@@ -128,9 +130,10 @@ class SolarPosition {
   double _fractionalYear(DateTime utc) {
     final startOfYear = DateTime.utc(utc.year);
     final daysInYear = _isLeapYear(utc.year) ? 366 : 365;
-    final dayOfYear =
-        DateTime.utc(utc.year, utc.month, utc.day).difference(startOfYear).inDays +
-            1;
+    final dayOfYear = DateTime.utc(utc.year, utc.month, utc.day)
+            .difference(startOfYear)
+            .inDays +
+        1;
     final hour = utc.hour + utc.minute / 60;
     return 2 * math.pi / daysInYear * (dayOfYear - 1 + (hour - 12) / 24);
   }
@@ -182,6 +185,5 @@ class SunCrossing {
   final bool isRising;
 
   @override
-  String toString() =>
-      '${isRising ? 'rise' : 'set'}@${time.toIso8601String()}';
+  String toString() => '${isRising ? 'rise' : 'set'}@${time.toIso8601String()}';
 }

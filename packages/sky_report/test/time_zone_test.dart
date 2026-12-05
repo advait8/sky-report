@@ -123,8 +123,7 @@ void main() {
       expect(start.isUtc, isTrue);
     });
 
-    test('positive-offset zones start their day on the previous UTC date',
-        () {
+    test('positive-offset zones start their day on the previous UTC date', () {
       final start = startOfLocalDayUtc(
         year: 2026,
         month: 12,
@@ -165,8 +164,8 @@ void main() {
     test('localDateOf reports the location calendar date', () {
       // 2026-12-05T06:00Z is still 2026-12-04 in Alaska.
       final instant = DateTime.utc(2026, 12, 5, 6);
-      expect(localDateOf(instant, 'America/Anchorage'),
-          DateTime.utc(2026, 12, 4));
+      expect(
+          localDateOf(instant, 'America/Anchorage'), DateTime.utc(2026, 12, 4));
       expect(localDateOf(instant, 'UTC'), DateTime.utc(2026, 12, 5));
       // ...and already 2026-12-05 on Guam.
       expect(localDateOf(instant, 'Pacific/Guam'), DateTime.utc(2026, 12, 5));

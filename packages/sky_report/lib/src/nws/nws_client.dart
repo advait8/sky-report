@@ -70,7 +70,8 @@ class NwsPayload {
 /// parsed value alone.
 class Timestamped<T> {
   /// Creates a [Timestamped].
-  const Timestamped(this.value, {
+  const Timestamped(
+    this.value, {
     required this.retrievedAt,
     required this.fromCache,
   });

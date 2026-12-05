@@ -10,13 +10,11 @@ void main() {
   group('observations', () {
     test('parses a complete observation and converts units', () {
       // Denver / Broomfield (KBJC), recorded 2026-12-04T23:50Z.
-      final observation =
-          parseObservation(fixtureJson('denver_obs0_KBJC'))!;
+      final observation = parseObservation(fixtureJson('denver_obs0_KBJC'))!;
 
       expect(observation.stationId, 'KBJC');
       expect(observation.stationName, 'Broomfield / Jeffco');
-      expect(observation.observedAt,
-          DateTime.utc(2026, 12, 4, 23, 50));
+      expect(observation.observedAt, DateTime.utc(2026, 12, 4, 23, 50));
       expect(observation.observedAt.isUtc, isTrue);
 
       // NWS serves degC; 6 °C is 42.8 °F.
@@ -40,8 +38,7 @@ void main() {
     });
 
     test('raw SI values are kept alongside the converted ones', () {
-      final observation =
-          parseObservation(fixtureJson('fairbanks_obs0_PAFA'))!;
+      final observation = parseObservation(fixtureJson('fairbanks_obs0_PAFA'))!;
 
       expect(observation.temperatureC, -14);
       expect(observation.temperatureF, closeTo(6.8, 0.01));
@@ -50,15 +47,13 @@ void main() {
 
     test('a null gust does not become zero', () {
       // "value": null must survive as null; a missing gust is not calm.
-      final observation =
-          parseObservation(fixtureJson('denver_obs0_KBJC'))!;
+      final observation = parseObservation(fixtureJson('denver_obs0_KBJC'))!;
       expect(observation.windGustMph, isNull);
     });
 
     test('a null-temperature observation parses without throwing', () {
       // Honolulu's nearest station reports a null temperature.
-      final observation =
-          parseObservation(fixtureJson('honolulu_obs0_PHNL'))!;
+      final observation = parseObservation(fixtureJson('honolulu_obs0_PHNL'))!;
 
       expect(observation.temperatureC, isNull);
       expect(observation.temperatureF, isNull);
@@ -78,8 +73,7 @@ void main() {
         retryDelay: Duration.zero,
       );
 
-      return client
-          .latestObservation(<String>['PHNL', 'PHNG']).then((result) {
+      return client.latestObservation(<String>['PHNL', 'PHNG']).then((result) {
         // PHNL has a null temperature, so PHNG (23.3 °C) is used instead.
         expect(result.value, isNotNull);
         expect(result.value!.stationId, 'PHNG');
@@ -119,12 +113,11 @@ void main() {
 
       // TJPS was recorded a day earlier than TJSJ, so asking for it first
       // must still produce the fresher reading.
-      final result =
-          await client.latestObservation(<String>['TJPS', 'TJSJ']);
+      final result = await client.latestObservation(<String>['TJPS', 'TJSJ']);
 
       expect(result.value!.stationId, 'TJSJ');
-      expect(result.value!.ageAt(recordedAt),
-          lessThan(const Duration(hours: 2)));
+      expect(
+          result.value!.ageAt(recordedAt), lessThan(const Duration(hours: 2)));
     });
   });
 
@@ -272,7 +265,8 @@ void main() {
         onset: DateTime.utc(2026, 12, 5),
       );
 
-      final sorted = <WeatherAlert>[withOnset, dated]..sort(WeatherAlert.compare);
+      final sorted = <WeatherAlert>[withOnset, dated]
+        ..sort(WeatherAlert.compare);
       expect(sorted.first.id, 'b');
       expect(sorted.last.id, 'a');
     });

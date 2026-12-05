@@ -617,8 +617,7 @@ class WeatherResult {
       alerts.isNotEmpty;
 
   /// The most severe active alert, or null.
-  WeatherAlert? get mostSevereAlert =>
-      alerts.isEmpty ? null : alerts.first;
+  WeatherAlert? get mostSevereAlert => alerts.isEmpty ? null : alerts.first;
 
   /// Returns a copy with the given fields replaced.
   WeatherResult copyWith({

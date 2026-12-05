@@ -58,8 +58,7 @@ void main() {
       expect(fake.countFor('/stations'), greaterThanOrEqualTo(1));
     });
 
-    test('toLocal renders in the location zone, not the device zone',
-        () async {
+    test('toLocal renders in the location zone, not the device zone', () async {
       final fake = FakeNws('adak');
       final report = await skyFor(fake)
           .report(SkyLocation(lat: 51.88, lon: -176.65, name: 'Adak'));
@@ -102,8 +101,7 @@ void main() {
     });
 
     test('one failing call does not suppress the others', () async {
-      final fake = FakeNws('denver')
-        ..offlinePaths.add('/forecast/hourly');
+      final fake = FakeNws('denver')..offlinePaths.add('/forecast/hourly');
 
       final report =
           await skyFor(fake).report(SkyLocation(lat: 39.74, lon: -104.99));
@@ -118,8 +116,7 @@ void main() {
     });
 
     test('alerts survive a forecast outage', () async {
-      final fake = FakeNws('miami')
-        ..offlinePaths.add('/forecast');
+      final fake = FakeNws('miami')..offlinePaths.add('/forecast');
 
       final report =
           await skyFor(fake).report(SkyLocation(lat: 25.76, lon: -80.19));
@@ -237,8 +234,8 @@ void main() {
 
     test('weatherFor returns weather without sun data', () async {
       final fake = FakeNws('chicago');
-      final weather = await skyFor(fake)
-          .weatherFor(SkyLocation(lat: 41.88, lon: -87.63));
+      final weather =
+          await skyFor(fake).weatherFor(SkyLocation(lat: 41.88, lon: -87.63));
 
       expect(weather.status, WeatherStatus.fresh);
       expect(weather.daily, isNotEmpty);
@@ -247,8 +244,8 @@ void main() {
 
     test('weatherFor degrades rather than throwing', () async {
       final fake = FakeNws('denver')..offline = true;
-      final weather = await skyFor(fake)
-          .weatherFor(SkyLocation(lat: 39.74, lon: -104.99));
+      final weather =
+          await skyFor(fake).weatherFor(SkyLocation(lat: 39.74, lon: -104.99));
 
       expect(weather.status, WeatherStatus.unavailable);
       expect(weather.error, isNotNull);
