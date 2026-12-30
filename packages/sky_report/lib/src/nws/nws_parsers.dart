@@ -6,6 +6,7 @@
 library;
 
 import '../errors.dart';
+import '../models/deep_equality.dart';
 import '../models/geo.dart';
 import '../models/weather.dart';
 import '../models/zone.dart';
@@ -306,7 +307,9 @@ List<WeatherAlert> parseAlerts(
       eventCode: asStringListMap(properties['eventCode']),
       parameters: asStringListMap(properties['parameters']),
       geometry: GeoArea.fromGeoJson(featureMap?['geometry']),
-      raw: Map<String, dynamic>.unmodifiable(properties),
+      // A deep copy: the parsed body may be the cache's own object, and
+      // nothing reached through raw should be able to change it.
+      raw: deepUnmodifiable(properties) as Map<String, dynamic>,
     ));
   }
 

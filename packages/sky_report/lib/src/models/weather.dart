@@ -728,7 +728,8 @@ class WeatherAlert {
   /// zones, which is most alerts; fetch [affectedZones] for an outline.
   final GeoArea? geometry;
 
-  /// Every `properties` field exactly as NWS sent it.
+  /// Every `properties` field exactly as NWS sent it. Read-only at every
+  /// level.
   final Map<String, dynamic>? raw;
 
   /// Zone ids from [affectedZones], e.g. `['AKZ795']`.
@@ -863,7 +864,7 @@ class WeatherAlert {
       eventCode: lists('eventCode'),
       parameters: lists('parameters'),
       geometry: GeoArea.fromGeoJson(json['geometry']),
-      raw: json['raw'] as Map<String, dynamic>?,
+      raw: deepUnmodifiable(json['raw']) as Map<String, dynamic>?,
     );
   }
 

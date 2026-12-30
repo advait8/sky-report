@@ -150,7 +150,7 @@ class GeoArea {
     return <String, dynamic>{
       'type': type == GeoAreaType.polygon ? 'Polygon' : 'MultiPolygon',
       'coordinates': type == GeoAreaType.polygon
-          ? polygon(polygons.first)
+          ? (polygons.isEmpty ? <dynamic>[] : polygon(polygons.first))
           : polygons.map(polygon).toList(),
     };
   }

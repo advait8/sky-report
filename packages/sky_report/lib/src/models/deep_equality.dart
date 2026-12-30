@@ -1,5 +1,6 @@
-/// Structural equality for decoded JSON, so models that hold maps and
-/// lists can compare by value without pulling in `package:collection`.
+/// Structural equality and read-only copies for decoded JSON, so models
+/// that hold maps and lists can compare by value without pulling in
+/// `package:collection`.
 library;
 
 /// Whether [a] and [b] are equal, comparing maps and lists by content.
@@ -20,6 +21,22 @@ bool deepEquals(Object? a, Object? b) {
     return true;
   }
   return a == b;
+}
+
+/// A read-only deep copy of decoded JSON. Maps and lists at every level
+/// are copied, so the result shares nothing with [value] and cannot be
+/// changed through any path.
+Object? deepUnmodifiable(Object? value) {
+  if (value is Map) {
+    return Map<String, dynamic>.unmodifiable(<String, dynamic>{
+      for (final entry in value.entries)
+        entry.key.toString(): deepUnmodifiable(entry.value),
+    });
+  }
+  if (value is List) {
+    return List<dynamic>.unmodifiable(value.map(deepUnmodifiable));
+  }
+  return value;
 }
 
 /// A hash consistent with [deepEquals].
