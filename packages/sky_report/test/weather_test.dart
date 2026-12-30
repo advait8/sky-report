@@ -236,8 +236,10 @@ void main() {
     test('a missing onset falls back to the effective time', () {
       // The recorded "Test Message" has "onset": null but a real
       // "effective" timestamp. Leaving onset null there would push it to
-      // the bottom of its severity band for no good reason.
-      final alerts = parseAlerts(fixtureJson('mixed_alerts'));
+      // the bottom of its severity band for no good reason. It has status
+      // Test, which 0.2.0 drops by default, so ask for it explicitly.
+      final alerts =
+          parseAlerts(fixtureJson('mixed_alerts'), includeNonActual: true);
       final testMessage =
           alerts.firstWhere((WeatherAlert a) => a.event == 'Test Message');
 

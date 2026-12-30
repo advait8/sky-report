@@ -54,6 +54,11 @@ class Sky {
   final NwsClient _client;
   final DateTime Function() _clock;
 
+  /// The underlying NWS client, sharing this instance's cache and HTTP
+  /// client. Use it for calls [Sky] does not wrap, such as
+  /// `NwsClient.zone`.
+  NwsClient get client => _client;
+
   /// Produces a full report for [location].
   ///
   /// The sun half is always populated. The weather half degrades on its
@@ -124,6 +129,35 @@ class Sky {
     try {
       final fetched = await _client.points(location);
       return await _weather(location, fetched.value, now, fetched.fromCache);
+    } on SkyError catch (error) {
+      return WeatherResult.unavailable(fetchedAt: now, error: error);
+    }
+  }
+
+  /// Fetches every active alert for a state or marine area, e.g. `AK`.
+  ///
+  /// Like [weatherFor], this never throws for a network or parse
+  /// failure: the result is `fresh`, `stale` or `unavailable` with a
+  /// reason, and only `alerts` is populated. A malformed [area] is a
+  /// programming error and throws [ArgumentError]. Filtering works as in
+  /// [parseAlerts].
+  Future<WeatherResult> alertsForArea(
+    String area, {
+    bool includeNonActual = false,
+    bool includeCancels = false,
+  }) async {
+    final now = _clock().toUtc();
+    try {
+      final fetched = await _client.alertsForArea(
+        area,
+        includeNonActual: includeNonActual,
+        includeCancels: includeCancels,
+      );
+      return WeatherResult(
+        status: fetched.fromCache ? WeatherStatus.stale : WeatherStatus.fresh,
+        fetchedAt: fetched.retrievedAt,
+        alerts: fetched.value,
+      );
     } on SkyError catch (error) {
       return WeatherResult.unavailable(fetchedAt: now, error: error);
     }

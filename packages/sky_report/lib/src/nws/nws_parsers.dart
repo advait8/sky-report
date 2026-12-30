@@ -6,7 +6,9 @@
 library;
 
 import '../errors.dart';
+import '../models/geo.dart';
 import '../models/weather.dart';
+import '../models/zone.dart';
 import '../units.dart';
 import 'json_read.dart';
 
@@ -21,6 +23,8 @@ class PointsData {
     this.gridId,
     this.city,
     this.state,
+    this.forecastZone,
+    this.countyZone,
   });
 
   /// URL of the seven-day forecast for this gridpoint.
@@ -45,6 +49,15 @@ class PointsData {
   /// Nearest city's state or territory.
   final String? state;
 
+  /// The public forecast zone containing the point, e.g. `forecast/AKZ844`.
+  /// Alerts list the zones they cover, so this is how a saved place is
+  /// matched to an alert without a street address.
+  final NwsZoneRef? forecastZone;
+
+  /// The county (or borough) zone containing the point, e.g.
+  /// `county/AKC090`.
+  final NwsZoneRef? countyZone;
+
   /// Whether this point has a usable forecast grid.
   ///
   /// American Samoa returns HTTP 200 from `/points` with every grid field
@@ -60,6 +73,8 @@ class PointsData {
         'gridId': gridId,
         'city': city,
         'state': state,
+        'forecastZone': forecastZone?.toJson(),
+        'countyZone': countyZone?.toJson(),
       };
 
   /// Rebuilds a [PointsData] from [json].
@@ -71,8 +86,13 @@ class PointsData {
         gridId: json['gridId'] as String?,
         city: json['city'] as String?,
         state: json['state'] as String?,
+        forecastZone: _zoneRefFromJson(json['forecastZone']),
+        countyZone: _zoneRefFromJson(json['countyZone']),
       );
 }
+
+NwsZoneRef? _zoneRefFromJson(Object? json) =>
+    json is Map<String, dynamic> ? NwsZoneRef.fromJson(json) : null;
 
 /// Parses a `/points` response.
 PointsData parsePoints(Map<String, dynamic> body) {
@@ -89,6 +109,8 @@ PointsData parsePoints(Map<String, dynamic> body) {
     gridId: asString(properties['gridId']),
     city: asString(relative?['city']),
     state: asString(relative?['state']),
+    forecastZone: NwsZoneRef.fromUrl(asString(properties['forecastZone'])),
+    countyZone: NwsZoneRef.fromUrl(asString(properties['county'])),
   );
 }
 
@@ -211,7 +233,19 @@ String? _stationIdFromUrl(String? url) {
 /// Every event type is kept. Filtering to a subset — winter events, say —
 /// would silently drop the flood warning that was the reason to look.
 /// Results come back sorted by severity, then onset.
-List<WeatherAlert> parseAlerts(Map<String, dynamic> body) {
+///
+/// By default, messages explicitly marked `Test`, `Exercise`, `System` or
+/// `Draft` are dropped, and so are `Cancel` messages, since neither
+/// describes a hazard someone should act on. A missing or unrecognised
+/// status is kept: on a safety feed, wrongly dropping a real warning is
+/// the worse mistake. Set [includeNonActual] or [includeCancels] to keep
+/// everything, for example to clear an alert the app already showed when
+/// its cancellation arrives.
+List<WeatherAlert> parseAlerts(
+  Map<String, dynamic> body, {
+  bool includeNonActual = false,
+  bool includeCancels = false,
+}) {
   final features = asList(body['features']);
   if (features == null) return const <WeatherAlert>[];
 
@@ -225,24 +259,104 @@ List<WeatherAlert> parseAlerts(Map<String, dynamic> body) {
     final id = asString(properties['id']) ?? asString(featureMap?['id']);
     if (event == null || id == null) continue;
 
+    final status = AlertStatus.parse(asString(properties['status']));
+    final messageType =
+        AlertMessageType.parse(asString(properties['messageType']));
+    if (!includeNonActual &&
+        status != AlertStatus.actual &&
+        status != AlertStatus.unknown) {
+      continue;
+    }
+    if (!includeCancels && messageType == AlertMessageType.cancel) continue;
+
+    final geocode = asMap(properties['geocode']);
+
     alerts.add(WeatherAlert(
       id: id,
       event: event,
       severity: AlertSeverity.parse(asString(properties['severity'])),
       urgency: AlertUrgency.parse(asString(properties['urgency'])),
       certainty: AlertCertainty.parse(asString(properties['certainty'])),
-      headline: asString(properties['headline']),
-      description: asString(properties['description']),
-      instruction: asString(properties['instruction']),
+      headline: asVerbatimString(properties['headline']),
+      description: asVerbatimString(properties['description']),
+      instruction: asVerbatimString(properties['instruction']),
       areaDescription: asString(properties['areaDesc']),
       senderName: asString(properties['senderName']),
       onset: asUtcDateTime(properties['onset']) ??
           asUtcDateTime(properties['effective']),
       ends: asUtcDateTime(properties['ends']),
       expires: asUtcDateTime(properties['expires']),
+      sent: asUtcDateTime(properties['sent']) ??
+          asUtcDateTime(properties['effective']),
+      url: _httpUri(asString(properties['@id'])) ??
+          _httpUri(asString(featureMap?['id'])),
+      web: _httpUri(asString(properties['web'])),
+      messageType: messageType,
+      status: status,
+      category: AlertCategory.parse(asString(properties['category'])),
+      response: AlertResponse.parse(asString(properties['response'])),
+      sender: asString(properties['sender']),
+      references: _references(properties['references']),
+      affectedZones: List<NwsZoneRef>.unmodifiable(
+          asStringList(properties['affectedZones'])
+              .map(NwsZoneRef.fromUrl)
+              .whereType<NwsZoneRef>()),
+      ugcCodes: asStringList(geocode?['UGC']),
+      sameCodes: asStringList(geocode?['SAME']),
+      eventCode: asStringListMap(properties['eventCode']),
+      parameters: asStringListMap(properties['parameters']),
+      geometry: GeoArea.fromGeoJson(featureMap?['geometry']),
+      raw: Map<String, dynamic>.unmodifiable(properties),
     ));
   }
 
   alerts.sort(WeatherAlert.compare);
   return alerts;
+}
+
+List<AlertReference> _references(Object? value) {
+  final references = <AlertReference>[];
+  for (final item in asList(value) ?? const <dynamic>[]) {
+    final reference = asMap(item);
+    final identifier = asString(reference?['identifier']);
+    if (reference == null || identifier == null) continue;
+    references.add(AlertReference(
+      identifier: identifier,
+      sender: asString(reference['sender']),
+      sent: asUtcDateTime(reference['sent']),
+      url: _httpUri(asString(reference['@id'])),
+    ));
+  }
+  return List<AlertReference>.unmodifiable(references);
+}
+
+/// Parses [value] as an absolute http(s) URL, or null.
+Uri? _httpUri(String? value) {
+  if (value == null) return null;
+  final uri = Uri.tryParse(value);
+  if (uri == null || !uri.hasAuthority) return null;
+  return uri.isScheme('https') || uri.isScheme('http') ? uri : null;
+}
+
+/// Parses a `/zones/{type}/{zoneId}` response.
+///
+/// [type] is the type the zone was requested as; NWS's own `type` field
+/// says `public` for forecast zones, which is not the path segment needed
+/// to fetch it again.
+NwsZone parseZone(Map<String, dynamic> body, {required String type}) {
+  final properties = asMap(body['properties']);
+  if (properties == null) {
+    throw const ParseError('/zones response has no properties object');
+  }
+  final id = asString(properties['id']);
+  if (id == null) {
+    throw const ParseError('/zones response has no zone id');
+  }
+  return NwsZone(
+    id: id,
+    type: type,
+    name: asString(properties['name']),
+    state: asString(properties['state']),
+    geometry: GeoArea.fromGeoJson(body['geometry']),
+  );
 }

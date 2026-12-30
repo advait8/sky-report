@@ -1,0 +1,849 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+    "areaDesc": "City and Borough of Sitka",
+    "geocode": {
+     "SAME": [
+      "002220"
+     ],
+     "UGC": [
+      "AKZ323"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ323"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d8305dd97a7a1306a16f77bc482d0c2108c6cc4b.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.d8305dd97a7a1306a16f77bc482d0c2108c6cc4b.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T08:28:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T11:45:00-09:00",
+    "effective": "2026-12-30T11:45:00-09:00",
+    "onset": "2026-12-30T11:45:00-09:00",
+    "expires": "2026-12-30T12:45:00-09:00",
+    "ends": "2026-12-30T12:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Wind Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Juneau AK",
+    "headline": "Wind Advisory issued December 30 at 11:45AM AKST until December 30 at 12:00PM AKST by NWS Juneau AK",
+    "description": "The strongest wind gusts have come to an end for the Sitka area with\nthe low moving further out into the Gulf.  Sustained winds 15 to 25\nmph with gusts up to 35 mph will continue through the afternoon.",
+    "instruction": null,
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWAJK"
+     ],
+     "WMOidentifier": [
+      "WWAK77 PAJK 302045"
+     ],
+     "NWSheadline": [
+      "WIND ADVISORY WILL EXPIRE AT NOON AKST TODAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.EXP.PAJK.WI.Y.0081.000000T0000Z-261230T2100Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T12:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d79e4951768cccf4666417b88005a70bdc42814c.002.1,2026-12-30T00:19:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WIY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.002.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.002.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.002.1",
+    "areaDesc": "City and Borough of Juneau",
+    "geocode": {
+     "SAME": [
+      "002110"
+     ],
+     "UGC": [
+      "AKZ325"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ325"
+    ],
+    "references": [],
+    "sent": "2026-12-30T11:45:00-09:00",
+    "effective": "2026-12-30T11:45:00-09:00",
+    "onset": "2026-12-30T11:45:00-09:00",
+    "expires": "2026-12-30T20:00:00-09:00",
+    "ends": "2026-12-31T15:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Wind Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Juneau AK",
+    "headline": "Wind Advisory issued December 30 at 11:45AM AKST until December 31 at 3:00PM AKST by NWS Juneau AK",
+    "description": "* WHAT...Northeast winds 20 to 30 mph with gusts up to 50 mph.\n\n* WHERE...Downtown Juneau, South Douglas, and Thane\n\n* WHEN...Until 3 PM AKST Thursday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\n* ADDITIONAL DETAILS...A weak mountain wave wind event will continue\nthrough Thursday afternoon. Winds will slowly diminish this evening\nbefore increasing again moving into early Thursday morning.\nAnticipate periods of strong wind gusts up to 40 mph near Downtown\nJuneau and South Douglas, with the strongest winds located near the\nAJ & AML docks towards Thane with gusts near 50 mph. Winds will\ngradually diminish into Thursday evening.",
+    "instruction": "Winds this strong can make aviation and marine difficult. Use extra\ncaution.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWAJK"
+     ],
+     "WMOidentifier": [
+      "WWAK77 PAJK 302045"
+     ],
+     "NWSheadline": [
+      "WIND ADVISORY IN EFFECT UNTIL 3 PM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.NEW.PAJK.WI.Y.0082.261230T2045Z-270101T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T15:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WIY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.003.1",
+    "areaDesc": "Prince of Wales Island; Ketchikan Gateway Borough; Annette Island",
+    "geocode": {
+     "SAME": [
+      "002198",
+      "002130"
+     ],
+     "UGC": [
+      "AKZ328",
+      "AKZ330",
+      "AKZ332"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ328",
+     "https://api.weather.gov/zones/forecast/AKZ330",
+     "https://api.weather.gov/zones/forecast/AKZ332"
+    ],
+    "references": [],
+    "sent": "2026-12-30T11:45:00-09:00",
+    "effective": "2026-12-30T11:45:00-09:00",
+    "onset": "2026-12-31T03:00:00-09:00",
+    "expires": "2026-12-30T20:00:00-09:00",
+    "ends": "2026-12-31T18:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Wind Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Juneau AK",
+    "headline": "Wind Advisory issued December 30 at 11:45AM AKST until December 31 at 6:00PM AKST by NWS Juneau AK",
+    "description": "* WHAT...Southeast winds 20 to 30 mph with gusts up to 45 mph\nexpected.\n\n* WHERE...Annette Island, Ketchikan Gateway Borough, and Prince of\nWales Island.\n\n* WHEN...From 3 AM to 6 PM AKST Thursday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\n* ADDITIONAL DETAILS...Another quick moving system will push into the\nsouthern panhandle early Thursday morning through Thursday\nafternoon.  Strongest winds are expected between 6 AM to 12 PM\nThursday. This system will be weaker than the previous and the last\nin the series of lows with better conditions expected through the\nweekend.",
+    "instruction": "Winds this strong can make travel difficult. Use extra caution.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWAJK"
+     ],
+     "WMOidentifier": [
+      "WWAK77 PAJK 302045"
+     ],
+     "NWSheadline": [
+      "WIND ADVISORY IN EFFECT FROM 3 AM TO 6 PM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.NEW.PAJK.WI.Y.0082.261231T1200Z-270101T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T18:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WIY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.001.1",
+    "areaDesc": "West Prince William Sound & Whittier",
+    "geocode": {
+     "SAME": [
+      "002063"
+     ],
+     "UGC": [
+      "AKZ728"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ728"
+    ],
+    "references": [],
+    "sent": "2026-12-30T05:06:00-09:00",
+    "effective": "2026-12-30T05:06:00-09:00",
+    "onset": "2026-12-30T06:00:00-09:00",
+    "expires": "2026-12-30T18:00:00-09:00",
+    "ends": "2026-12-30T18:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 5:06AM AKST until December 30 at 6:00PM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow expected. Total snow accumulations between 5 and 7\ninches. Winds gusting as high as 40 mph. Visibilities below one\nhalf mile.\n\n* WHERE...Whittier\n\n* WHEN...Until 6 PM AKST this evening.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.\nVisibilities reduced to one half mile or less due to blowing snow.",
+    "instruction": "Slow down and use caution while traveling. For the latest road\nconditions call 5 1 1 or visit 511.alaska.gov.\n\nBe prepared for slippery roads. Slow down and use caution while\ndriving. If you are going outside, watch your first few steps taken\non stairs, sidewalks, and driveways. These surfaces could be icy and\nslippery, increasing your risk of a fall and injury.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWAER"
+     ],
+     "WMOidentifier": [
+      "WWAK41 PAFC 301406"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY IN EFFECT UNTIL 6 PM AKST THIS EVENING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.EXB.PAFC.WW.Y.0086.261230T1500Z-261231T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T18:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+    "areaDesc": "SW Kenai Peninsula",
+    "geocode": {
+     "SAME": [
+      "002122"
+     ],
+     "UGC": [
+      "AKZ722"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ722"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T11:43:00-09:00"
+     },
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T03:01:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T05:06:00-09:00",
+    "effective": "2026-12-30T05:06:00-09:00",
+    "onset": "2026-12-30T11:00:00-09:00",
+    "expires": "2026-12-30T18:00:00-09:00",
+    "ends": "2026-12-31T11:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 5:06AM AKST until December 31 at 11:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow expected. Total snow accumulations\nbetween 4 and 8 inches. Locally higher amounts possible on Homer\nBluff. Winds gusting as high as 30 mph. Highest gusts on Homer\nBluff.\n\n* WHERE...SW Kenai Peninsula, including Homer.\n\n* WHEN...From 11 AM this morning to 11 AM AKST Thursday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility. Near blizzard conditions at\ntimes are possible Wednesday evening through early Thursday morning\nin heavier snow.",
+    "instruction": "Slow down and use caution while traveling. For the latest road\nconditions call 5 1 1 or visit 511.alaska.gov.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWAER"
+     ],
+     "WMOidentifier": [
+      "WWAK41 PAFC 301406"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 11 AM THIS MORNING TO 11 AM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.WW.Y.0086.261230T2000Z-261231T2000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T11:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.603d338a2fd97dcdec5789d9735078a8d3e88277.003.1,2026-12-29T13:49:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.002.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.002.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.002.1",
+    "areaDesc": "Southern Kachemak Bay",
+    "geocode": {
+     "SAME": [
+      "002122"
+     ],
+     "UGC": [
+      "AKZ721"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ721"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.002.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.002.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T11:43:00-09:00"
+     },
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.002.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.002.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T03:01:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T05:06:00-09:00",
+    "effective": "2026-12-30T05:06:00-09:00",
+    "onset": "2026-12-30T11:00:00-09:00",
+    "expires": "2026-12-30T18:00:00-09:00",
+    "ends": "2026-12-31T11:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 5:06AM AKST until December 31 at 11:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow expected. Total snow accumulations\nbetween 5 and 10 inches. Winds gusting as high as 35 mph.\n\n* WHERE...Southern Kachemak Bay, including Seldovia.\n\n* WHEN...From 11 AM this morning to 11 AM AKST Thursday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility. Near blizzard conditions at\ntimes are possible Wednesday evening through early Thursday morning\nin heavier snow.",
+    "instruction": "Slow down and use caution while traveling. For the latest road\nconditions call 5 1 1 or visit 511.alaska.gov.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWAER"
+     ],
+     "WMOidentifier": [
+      "WWAK41 PAFC 301406"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 11 AM THIS MORNING TO 11 AM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.WW.Y.0086.261230T2000Z-261231T2000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T11:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.603d338a2fd97dcdec5789d9735078a8d3e88277.002.1,2026-12-29T13:49:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.002.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.002.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.002.1",
+    "areaDesc": "Unalaska and Nikolski",
+    "geocode": {
+     "SAME": [
+      "002016"
+     ],
+     "UGC": [
+      "AKZ785"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ785"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e38bb999d7196b8b2cb350a8ad78edd8e374bb79.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.e38bb999d7196b8b2cb350a8ad78edd8e374bb79.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T13:05:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T03:47:00-09:00",
+    "effective": "2026-12-30T03:47:00-09:00",
+    "onset": "2026-12-31T01:00:00-09:00",
+    "expires": "2026-12-30T17:00:00-09:00",
+    "ends": "2026-12-31T17:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 3:47AM AKST until December 31 at 5:00PM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow expected. Total snow accumulations\nbetween 4 and 12 inches. Winds gusting as high as 60 mph.\nVisibilities reduced to one half mile or less due to blowing snow.\n\n* WHERE...Unalaska and Nikolski.\n\n* WHEN...From 1 AM to 5 PM AKST Thursday.\n\n* IMPACTS...Travel could be very difficult. Widespread blowing snow\ncould significantly reduce visibility.\n\n* ADDITIONAL DETAILS...A low pressure system moving into the Bering\nSea will send a corridor of strong southeast winds and moderate to\nheavy snowfall across eastern portions of the Aleutians on\nThursday. The highest snowfall accumulations are anticipated at\nelevations above 500 feet across Unalaska, with lower totals\npossible near sea level due to warmer temperatures. Heavy, wet snow\nwill transition to rain Thursday afternoon and evening as\ntemperatures warm above freezing.",
+    "instruction": "Slow down and use caution while traveling.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWALU"
+     ],
+     "WMOidentifier": [
+      "WWAK42 PAFC 301247"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 1 AM TO 5 PM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.WW.Y.0087.261231T1000Z-270101T0200Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T17:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.003.1",
+    "areaDesc": "Aleutians East Borough",
+    "geocode": {
+     "SAME": [
+      "002013"
+     ],
+     "UGC": [
+      "AKZ781"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ781"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e38bb999d7196b8b2cb350a8ad78edd8e374bb79.002.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.e38bb999d7196b8b2cb350a8ad78edd8e374bb79.002.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T13:05:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T03:47:00-09:00",
+    "effective": "2026-12-30T03:47:00-09:00",
+    "onset": "2026-12-31T05:00:00-09:00",
+    "expires": "2026-12-30T17:00:00-09:00",
+    "ends": "2027-01-01T01:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 3:47AM AKST until January 1 at 1:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow expected. Total snow accumulations\nbetween 3 and 10 inches. Winds gusting as high as 50 mph.\nVisibilities reduced to one half mile or less due to blowing snow.\n\n* WHERE...Aleutians East Borough, including False Pass, Cold Bay,\nKing Cove and Sand Point.\n\n* WHEN...From 5 AM Thursday to 1 AM AKST Friday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility.\n\n* ADDITIONAL DETAILS...A low pressure system moving over the Bering\nSea will send a corridor of strong southeast winds and moderate to\nheavy snowfall across the southern Alaska Peninsula on Thursday.\nThe highest snowfall totals are likely to be focused on the\nsouthern coastline, including False Pass and King Cove. Snow will\nbegin to mix with rain near sea level as temperatures warm Thursday\nevening into Thursday night.",
+    "instruction": "Slow down and use caution while traveling.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWALU"
+     ],
+     "WMOidentifier": [
+      "WWAK42 PAFC 301247"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 5 AM THURSDAY TO 1 AM AKST FRIDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.WW.Y.0087.261231T1400Z-270101T1000Z/"
+     ],
+     "eventEndingTime": [
+      "2027-01-01T01:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+    "areaDesc": "Pribilof Islands",
+    "geocode": {
+     "SAME": [
+      "002016"
+     ],
+     "UGC": [
+      "AKZ795"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ795"
+    ],
+    "references": [],
+    "sent": "2026-12-30T03:47:00-09:00",
+    "effective": "2026-12-30T03:47:00-09:00",
+    "onset": "2026-12-31T01:00:00-09:00",
+    "expires": "2026-12-30T17:00:00-09:00",
+    "ends": "2027-01-01T01:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Blizzard Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Blizzard Warning issued December 30 at 3:47AM AKST until January 1 at 1:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Blizzard conditions expected. Total snow accumulations\nbetween 5 and 8 inches. Winds gusting as high as 75 mph.\n\n* WHERE...Pribilof Islands.\n\n* WHEN...From 1 AM Thursday to 1 AM AKST Friday.\n\n* IMPACTS...Travel could be very difficult. Widespread blowing snow\ncould significantly reduce visibility. Near whiteout conditions\npossible at times due to blowing snow.\n\n* ADDITIONAL DETAILS...Snowfall will begin before the strongest winds\narrive very early Thursday morning, around 1am AKST. By 3am AKST,\nvery strong easterly winds will initiate over the Pribilof Islands,\nwith gusts reaching as high as 75 mph. These conditions will\ncontinue through the day Thursday, with the strongest winds\nexpected around noontime. Blowing snow will reduce visibilities to\none-quarter mile or less at times, with whiteout conditions\npossible. Conditions are expected to improve overnight by early\nFriday morning as snowfall comes to an end, and winds diminish.",
+    "instruction": "A Blizzard Warning means severe winter weather conditions are\nexpected or occurring. Falling and blowing snow with strong winds and\npoor visibilities are likely. This will lead to whiteout conditions,\nmaking travel very hazardous. If you must travel, have a winter\nsurvival kit with you. If you get stranded, stay with your vehicle.\n\nPersons are urged to stay indoors until conditions improve. If you\nmust go outside, dress in layers. Several layers of clothes will keep\nyou warmer than a single heavy coat. Cover exposed skin to reduce\nyour risk of frostbite or hypothermia. Gloves, a scarf, and a hat\nwill keep you from losing your body heat.\n\nPersons should consider delaying all travel. Use extreme caution if\ntravel is absolutely necessary.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWALU"
+     ],
+     "WMOidentifier": [
+      "WWAK42 PAFC 301247"
+     ],
+     "NWSheadline": [
+      "BLIZZARD WARNING IN EFFECT FROM 1 AM THURSDAY TO 1 AM AKST FRIDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.PAFC.BZ.W.0019.261231T1000Z-270101T1000Z/"
+     ],
+     "eventEndingTime": [
+      "2027-01-01T01:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "BZW"
+     ],
+     "NationalWeatherService": [
+      "BZW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c347378ca34dde9aaa21e41ac4e9a20c5e4bc0c7.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c347378ca34dde9aaa21e41ac4e9a20c5e4bc0c7.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.c347378ca34dde9aaa21e41ac4e9a20c5e4bc0c7.001.1",
+    "areaDesc": "Atka and Adak",
+    "geocode": {
+     "SAME": [
+      "002016"
+     ],
+     "UGC": [
+      "AKZ787"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ787"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11fb91535f0c02ecfa006d083dc8dc6dbc1b1395.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.11fb91535f0c02ecfa006d083dc8dc6dbc1b1395.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T13:05:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T03:45:00-09:00",
+    "effective": "2026-12-30T03:45:00-09:00",
+    "onset": "2026-12-31T07:00:00-09:00",
+    "expires": "2026-12-30T17:00:00-09:00",
+    "ends": "2026-12-31T21:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "High Wind Watch issued December 30 at 3:45AM AKST until December 31 at 9:00PM AKST by NWS Anchorage AK",
+    "description": "* WHAT...West winds 35 to 55 mph with gusts up to 75 mph possible.\n\n* WHERE...Atka and Adak.\n\n* WHEN...From Thursday morning through Thursday evening.\n\n* IMPACTS...High winds could move loose debris, damage property, and\ncause power outages. Travel could be difficult.\n\n* ADDITIONAL DETAILS...A low pressure system moving into the Bering\nSea will usher strong west winds near Adak and Atka as it moves to\nthe north on Thursday.  There is still uncertainty as to the exact\ntiming, track, and magnitude of the strongest winds, which will\ndepend on the path of the low.",
+    "instruction": "A high wind watch means there is potential for a hazardous high wind\nevent. Monitor the latest forecasts and warnings for updates on this\nsituation. Fasten loose objects or shelter objects in a safe location\nprior to the onset of winds.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWALU"
+     ],
+     "WMOidentifier": [
+      "WWAK72 PAFC 301245"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH REMAINS IN EFFECT FROM THURSDAY MORNING THROUGH THURSDAY EVENING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.HW.A.0014.261231T1600Z-270101T0600Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T21:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  }
+ ],
+ "title": "Current watches, warnings, and advisories for Alaska",
+ "updated": "2026-12-30T20:47:08+00:00"
+}

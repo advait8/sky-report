@@ -34,19 +34,26 @@ export 'src/errors.dart'
         PartialFailureError,
         SkyError,
         TimeoutError;
+export 'src/models/geo.dart' show GeoArea, GeoAreaType, GeoPoint, GeoPolygon;
 export 'src/models/sky_location.dart' show SkyLocation, kCoordinatePrecision;
 export 'src/models/sky_report.dart' show SkyReport;
 export 'src/models/sun_day.dart' show SunDay, SunDayKind;
 export 'src/models/weather.dart'
     show
+        AlertCategory,
         AlertCertainty,
+        AlertMessageType,
+        AlertReference,
+        AlertResponse,
         AlertSeverity,
+        AlertStatus,
         AlertUrgency,
         CurrentConditions,
         ForecastPeriod,
         WeatherAlert,
         WeatherResult,
         WeatherStatus;
+export 'src/models/zone.dart' show NwsZone, NwsZoneRef;
 export 'src/nws/nws_client.dart'
     show
         NwsClient,
@@ -59,7 +66,9 @@ export 'src/nws/nws_client.dart'
         kNwsBaseUri,
         kObservationTtl,
         kPointsTtl,
-        kRequestTimeout;
+        kNwsZoneTypes,
+        kRequestTimeout,
+        kZoneTtl;
 export 'src/nws/nws_parsers.dart'
     show
         PointsData,
@@ -67,7 +76,8 @@ export 'src/nws/nws_parsers.dart'
         parseForecastPeriods,
         parseObservation,
         parsePoints,
-        parseStationIds;
+        parseStationIds,
+        parseZone;
 export 'src/sky.dart' show Sky;
 export 'src/sun/solar_position.dart'
     show SolarPosition, SunCrossing, kCivilAltitude, kOfficialAltitude;

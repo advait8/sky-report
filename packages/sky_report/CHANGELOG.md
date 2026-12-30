@@ -1,5 +1,64 @@
 # Changelog
 
+## 0.2.0
+
+What an emergency-alerts screen needs from the NWS alert feed. Every
+0.1.0 API still works; the one behaviour change is called out below.
+
+### Alerts
+
+- `WeatherAlert` gains `sent`, `url` (the message on api.weather.gov),
+  `web`, `messageType`, `status`, `references`, `category`, `response`,
+  `sender`, `eventCode`, `parameters`, `affectedZones` /
+  `affectedZoneIds`, `ugcCodes`, `sameCodes`, `geometry` and `raw` (every
+  property exactly as sent). Shortcuts `vtec`, `blockChannels` and
+  `weaHandling` read the common parameters.
+- New enums `AlertMessageType`, `AlertStatus`, `AlertCategory` and
+  `AlertResponse`, and `AlertReference` for the earlier messages an update
+  or cancel replaces.
+- `headline`, `description` and `instruction` are now kept verbatim. 0.1.0
+  trimmed their leading and trailing whitespace. Inner wraps and spacing
+  were already kept. No recorded NWS alert has edge whitespace, so in
+  practice nothing changes.
+- `toJson`/`fromJson` carry every new field, including `raw` and
+  `geometry`. 0.1.0 JSON still decodes, and the new fields take defaults.
+
+### Behaviour change: tests and cancellations are filtered
+
+`parseAlerts`, and so `NwsClient.alerts` and the alerts in a `SkyReport`,
+now drop messages marked `Test`, `Exercise`, `System` or `Draft`, and
+`Cancel` messages. In 0.1.0, NWS's routine "Test Message" came through as
+an alert. A missing or unrecognised status is kept. Pass
+`includeNonActual: true` and/or `includeCancels: true` to get them back.
+
+### Area alerts, zones and geometry
+
+- `NwsClient.alertsForArea('AK')` and `Sky.alertsForArea('AK')` fetch
+  `/alerts/active?area=AK`. Cached under `alerts:area:AK` for
+  `kAlertsTtl`. The `Sky` version returns a `WeatherResult` and never
+  throws for network failures.
+- `NwsClient.zone('AKZ795', type: 'forecast')` fetches
+  `/zones/{type}/{id}` into an `NwsZone` with name and outline. Cached for
+  the new `kZoneTtl` (7 days). This gives zone-only alerts a shape on a
+  map.
+- `GeoArea`, `GeoPolygon` and `GeoPoint` model GeoJSON Polygon and
+  MultiPolygon in lat/lon order, with no geo dependency.
+- `PointsData.forecastZone` and `PointsData.countyZone`, from `/points`,
+  so saved places can be matched to alert zones.
+- `Sky.client` exposes the underlying `NwsClient`, sharing its cache.
+
+### Dependencies
+
+- `timezone` widened to `>=0.9.4 <0.12.0`, so apps can move to current
+  `flutter_local_notifications`. Tested against 0.9.4, 0.10.1 and 0.11.2.
+
+### Docs
+
+- The attribution section now says what an app showing official NWS
+  alerts should do: show the agency's text verbatim, attribute it and
+  link to the original. It still says this package is not an official
+  warning source.
+
 ## 0.1.0
 
 First release.
