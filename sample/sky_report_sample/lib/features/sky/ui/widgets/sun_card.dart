@@ -169,6 +169,11 @@ class SunCard extends StatelessWidget {
     );
   }
 
+  SkyPosition _positionNow() => SolarPosition(
+        latitude: format.report.location.lat,
+        longitude: format.report.location.lon,
+      ).positionAt(format.report.generatedAt);
+
   Widget _details(
     BuildContext context,
     AppLocalizations l10n,
@@ -206,6 +211,10 @@ class SunCard extends StatelessWidget {
                 value: '${format.time(sun.civilDawn)} – '
                     '${format.time(sun.civilDusk)}',
               ),
+            LabelledValue(
+              label: l10n.positionNowLabel,
+              value: SkyFormat.position(l10n, _positionNow()),
+            ),
           ],
         ),
         const SizedBox(height: Insets.m),

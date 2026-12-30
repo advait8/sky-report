@@ -136,7 +136,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Sun times work anywhere on Earth. Weather comes from the US National Weather Service, so it covers the United States and its territories.'**
+  /// **'Sun and moon times work anywhere on Earth. Weather comes from the US National Weather Service, so it covers the United States and its territories.'**
   String get emptyBody;
 
   /// No description provided for @searchingLabel.
@@ -300,6 +300,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First sunset {date} at {time}'**
   String firstSunset(String date, String time);
+
+  /// Label above where the sun or moon is in the sky
+  ///
+  /// In en, this message translates to:
+  /// **'Position now'**
+  String get positionNowLabel;
+
+  /// No description provided for @positionAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}° above horizon, {direction}'**
+  String positionAbove(int degrees, String direction);
+
+  /// No description provided for @positionBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}° below horizon'**
+  String positionBelow(int degrees);
+
+  /// No description provided for @moonSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get moonSectionTitle;
+
+  /// No description provided for @moonriseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise'**
+  String get moonriseLabel;
+
+  /// No description provided for @moonsetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset'**
+  String get moonsetLabel;
+
+  /// No description provided for @moonPhaseNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New moon'**
+  String get moonPhaseNew;
+
+  /// No description provided for @moonPhaseWaxingCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing crescent'**
+  String get moonPhaseWaxingCrescent;
+
+  /// No description provided for @moonPhaseFirstQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'First quarter'**
+  String get moonPhaseFirstQuarter;
+
+  /// No description provided for @moonPhaseWaxingGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing gibbous'**
+  String get moonPhaseWaxingGibbous;
+
+  /// No description provided for @moonPhaseFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full moon'**
+  String get moonPhaseFull;
+
+  /// No description provided for @moonPhaseWaningGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning gibbous'**
+  String get moonPhaseWaningGibbous;
+
+  /// No description provided for @moonPhaseLastQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quarter'**
+  String get moonPhaseLastQuarter;
+
+  /// No description provided for @moonPhaseWaningCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning crescent'**
+  String get moonPhaseWaningCrescent;
+
+  /// No description provided for @moonLitWaxing.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% lit, waxing'**
+  String moonLitWaxing(int percent);
+
+  /// No description provided for @moonLitWaning.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% lit, waning'**
+  String moonLitWaning(int percent);
+
+  /// When today's new, quarter or full moon happens
+  ///
+  /// In en, this message translates to:
+  /// **'Exact at {time}'**
+  String moonPhaseExact(String time);
+
+  /// No description provided for @moonNeverRises.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the horizon all day'**
+  String get moonNeverRises;
+
+  /// No description provided for @moonNeverSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Above the horizon all day'**
+  String get moonNeverSets;
+
+  /// No description provided for @moonNoRise.
+  ///
+  /// In en, this message translates to:
+  /// **'No moonrise today'**
+  String get moonNoRise;
+
+  /// No description provided for @moonNoSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No moonset today'**
+  String get moonNoSet;
+
+  /// No description provided for @nextMoonrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next moonrise {date} at {time}'**
+  String nextMoonrise(String date, String time);
+
+  /// No description provided for @nextMoonset.
+  ///
+  /// In en, this message translates to:
+  /// **'Next moonset {date} at {time}'**
+  String nextMoonset(String date, String time);
 
   /// No description provided for @nowSectionTitle.
   ///
@@ -484,7 +622,7 @@ abstract class AppLocalizations {
   /// No description provided for @weatherOutOfCoverage.
   ///
   /// In en, this message translates to:
-  /// **'The National Weather Service only covers the United States and its territories. Sun times are still accurate.'**
+  /// **'The National Weather Service only covers the United States and its territories. Sun and moon times are still accurate.'**
   String get weatherOutOfCoverage;
 
   /// No description provided for @weatherPartial.

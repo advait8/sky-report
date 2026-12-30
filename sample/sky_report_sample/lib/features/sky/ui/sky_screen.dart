@@ -15,6 +15,7 @@ import 'widgets/city_search_field.dart';
 import 'widgets/current_card.dart';
 import 'widgets/forecast_views.dart';
 import 'widgets/message_view.dart';
+import 'widgets/moon_card.dart';
 import 'widgets/place_picker.dart';
 import 'widgets/status_banner.dart';
 import 'widgets/sun_card.dart';
@@ -160,9 +161,14 @@ class _ReportView extends StatelessWidget {
           if (weather.status != WeatherStatus.fresh || weather.error != null)
             const SizedBox(height: Insets.l),
 
-          // Sun comes first: it is the half that always has an answer.
+          // Sun and moon come first: they always have an answer.
           SunCard(format: format),
           const SizedBox(height: Insets.l),
+
+          if (report.moon != null) ...<Widget>[
+            MoonCard(format: format, moon: report.moon!),
+            const SizedBox(height: Insets.l),
+          ],
 
           if (weather.current != null) ...<Widget>[
             CurrentCard(format: format, conditions: weather.current!),

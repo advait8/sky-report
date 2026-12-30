@@ -4,6 +4,8 @@ library;
 import 'package:intl/intl.dart';
 import 'package:sky_report/sky_report.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Formats values for display in the location's local time.
 ///
 /// Everything `sky_report` returns is UTC, and the device's zone is the
@@ -74,6 +76,14 @@ class SkyFormat {
     final direction = conditions.windDirectionCompass;
     final rounded = '${speed.round()} mph';
     return direction == null ? rounded : '$direction $rounded';
+  }
+
+  /// `12° above horizon, SW`, or `8° below horizon`.
+  static String position(AppLocalizations l10n, SkyPosition position) {
+    final altitude = position.altitude.round();
+    return altitude < 0
+        ? l10n.positionBelow(-altitude)
+        : l10n.positionAbove(altitude, degreesToCompass(position.azimuth)!);
   }
 
   /// `81%`.
