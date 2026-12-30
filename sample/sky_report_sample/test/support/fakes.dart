@@ -173,6 +173,9 @@ WeatherAlert buildAlert({
   String event = 'Winter Storm Warning',
   AlertSeverity severity = AlertSeverity.severe,
   String? headline = 'Winter Storm Warning in effect',
+  AlertResponse response = AlertResponse.unknown,
+  DateTime? sent,
+  Uri? url,
 }) =>
     WeatherAlert(
       id: id,
@@ -186,4 +189,7 @@ WeatherAlert buildAlert({
       senderName: 'NWS Fairbanks AK',
       onset: DateTime.utc(2026, 12, 5, 3),
       ends: DateTime.utc(2026, 12, 5, 20),
+      response: response,
+      sent: sent,
+      url: url,
     );

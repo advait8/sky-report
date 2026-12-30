@@ -194,6 +194,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get severityUnknown => 'Unknown severity';
 
   @override
+  String alertRecommendedAction(String action) {
+    return 'Recommended action: $action';
+  }
+
+  @override
+  String get responseShelter => 'Shelter in place';
+
+  @override
+  String get responseEvacuate => 'Evacuate';
+
+  @override
+  String get responsePrepare => 'Prepare';
+
+  @override
+  String get responseExecute => 'Follow your plan';
+
+  @override
+  String get responseAvoid => 'Avoid the area';
+
+  @override
+  String get responseMonitor => 'Stay informed';
+
+  @override
+  String get responseAssess => 'Assess the situation';
+
+  @override
+  String get responseAllClear => 'All clear';
+
+  @override
+  String get alertOriginalLabel => 'Original alert on api.weather.gov';
+
+  @override
+  String alertIssued(String time) {
+    return 'Issued $time';
+  }
+
+  @override
   String get weatherStaleTitle => 'Showing cached weather';
 
   @override

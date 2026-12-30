@@ -397,6 +397,72 @@ abstract class AppLocalizations {
   /// **'Unknown severity'**
   String get severityUnknown;
 
+  /// The action NWS recommends for an alert, e.g. Evacuate
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended action: {action}'**
+  String alertRecommendedAction(String action);
+
+  /// No description provided for @responseShelter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelter in place'**
+  String get responseShelter;
+
+  /// No description provided for @responseEvacuate.
+  ///
+  /// In en, this message translates to:
+  /// **'Evacuate'**
+  String get responseEvacuate;
+
+  /// No description provided for @responsePrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get responsePrepare;
+
+  /// No description provided for @responseExecute.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow your plan'**
+  String get responseExecute;
+
+  /// No description provided for @responseAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid the area'**
+  String get responseAvoid;
+
+  /// No description provided for @responseMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay informed'**
+  String get responseMonitor;
+
+  /// No description provided for @responseAssess.
+  ///
+  /// In en, this message translates to:
+  /// **'Assess the situation'**
+  String get responseAssess;
+
+  /// No description provided for @responseAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear'**
+  String get responseAllClear;
+
+  /// Label above the selectable link to the alert as NWS published it
+  ///
+  /// In en, this message translates to:
+  /// **'Original alert on api.weather.gov'**
+  String get alertOriginalLabel;
+
+  /// No description provided for @alertIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued {time}'**
+  String alertIssued(String time);
+
   /// No description provided for @weatherStaleTitle.
   ///
   /// In en, this message translates to:

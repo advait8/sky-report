@@ -81,6 +81,9 @@ class _AlertTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final severityColor = colors.forSeverity(alert.severity.name);
     final severityLabel = _severityLabel(l10n, alert.severity);
+    final responseLabel = _responseLabel(l10n, alert.response);
+    final sent = alert.sent;
+    final url = alert.url;
 
     return Container(
       decoration: BoxDecoration(
@@ -136,14 +139,49 @@ class _AlertTile extends StatelessWidget {
                 _paragraph(theme, alert.description!),
               if (alert.instruction != null)
                 _paragraph(theme, alert.instruction!),
+              if (responseLabel != null)
+                _paragraph(
+                  theme,
+                  l10n.alertRecommendedAction(responseLabel),
+                  emphasised: true,
+                ),
               if (alert.senderName != null)
                 _paragraph(theme, alert.senderName!, muted: true),
+              if (sent != null)
+                _paragraph(theme, l10n.alertIssued(_dateTime(sent)),
+                    muted: true),
+              if (url != null) ..._original(theme, l10n, url),
             ],
           ),
         ),
       ),
     );
   }
+
+  String _dateTime(DateTime utc) => format.isToday(utc)
+      ? format.time(utc)
+      : '${format.monthDay(utc)} ${format.time(utc)}';
+
+  /// The address of the alert as NWS published it.
+  ///
+  /// Selectable rather than tappable so the sample needs no extra
+  /// dependency; a real app would open it with url_launcher.
+  List<Widget> _original(ThemeData theme, AppLocalizations l10n, Uri url) =>
+      <Widget>[
+        Text(
+          l10n.alertOriginalLabel,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: Insets.xs),
+        SelectableText(
+          url.toString(),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.primary,
+          ),
+        ),
+      ];
 
   String _window() {
     final onset = alert.onset;
@@ -178,6 +216,23 @@ class _AlertTile extends StatelessWidget {
           ),
         ),
       );
+
+  /// Null for `none` and `unknown`, which recommend nothing worth a line.
+  static String? _responseLabel(
+    AppLocalizations l10n,
+    AlertResponse response,
+  ) =>
+      switch (response) {
+        AlertResponse.shelter => l10n.responseShelter,
+        AlertResponse.evacuate => l10n.responseEvacuate,
+        AlertResponse.prepare => l10n.responsePrepare,
+        AlertResponse.execute => l10n.responseExecute,
+        AlertResponse.avoid => l10n.responseAvoid,
+        AlertResponse.monitor => l10n.responseMonitor,
+        AlertResponse.assess => l10n.responseAssess,
+        AlertResponse.allClear => l10n.responseAllClear,
+        AlertResponse.none || AlertResponse.unknown => null,
+      };
 
   static String _severityLabel(
     AppLocalizations l10n,

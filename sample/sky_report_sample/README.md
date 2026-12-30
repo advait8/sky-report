@@ -51,7 +51,7 @@ reach you.
 | Temperature, feels-like, conditions, wind, humidity, station | NWS latest observation |
 | Next 24 hours | NWS hourly forecast |
 | 7-day forecast | NWS gridpoint forecast |
-| Active alerts, by severity then onset | NWS active alerts |
+| Active alerts, by severity then onset, with the recommended action, issued time and a link to the original | NWS active alerts |
 
 ### Things worth trying
 
