@@ -234,6 +234,13 @@ void main() {
           isNull);
     });
 
+    test('an empty area writes empty coordinates rather than throwing', () {
+      expect(
+          const GeoArea(type: GeoAreaType.polygon, polygons: <GeoPolygon>[])
+              .toGeoJson()['coordinates'],
+          isEmpty);
+    });
+
     test('round-trips through GeoJSON', () {
       final zone =
           parseZone(fixtureJson('zone_forecast_AKZ795'), type: 'forecast');
@@ -522,6 +529,28 @@ void main() {
       // Including fields the typed model does not carry.
       expect(akAlert('Blizzard Warning').raw!['@type'], 'wx:Alert');
       expect(akAlert('Blizzard Warning').raw!['code'], 'IPAWSv1.0');
+    });
+
+    test('raw is read-only all the way down, and detached from the cache',
+        () async {
+      final client = clientFor(FakeNws('fairbanks'));
+      final first = (await client.alertsForArea('AK')).value.first;
+      final parameters = first.raw!['parameters'] as Map<String, dynamic>;
+
+      expect(() => parameters['VTEC'] = <String>['tampered'],
+          throwsUnsupportedError);
+      expect(() => (parameters['VTEC'] as List<dynamic>).add('tampered'),
+          throwsUnsupportedError);
+
+      // The second read comes from the cache and is untouched.
+      final again = (await client.alertsForArea('AK')).value.first;
+      expect(again.raw, first.raw);
+
+      // Decoded from JSON, raw is read-only too.
+      final decoded = WeatherAlert.fromJson(
+          jsonDecode(jsonEncode(first.toJson())) as Map<String, dynamic>);
+      expect(() => (decoded.raw!['geocode'] as Map<String, dynamic>)['UGC'] = 1,
+          throwsUnsupportedError);
     });
 
     test('every alert round-trips through toJson/fromJson', () {

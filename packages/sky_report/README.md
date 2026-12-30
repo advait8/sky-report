@@ -77,6 +77,12 @@ JSON written by 0.1.0 still decodes; the newer fields take defaults.
 missing or unrecognised status is **kept**: on a safety feed, wrongly
 hiding a real warning is the worse mistake.
 
+Only CAP `Cancel` messages are dropped. When NWS ends part of an event
+early, it often sends an `Update` whose VTEC action is `CAN` or `EXP`
+(the headline reads like "WIND ADVISORY WILL EXPIRE AT NOON"). That
+message is still in the active feed and is kept. Read `vtec` if you need
+to tell them apart.
+
 Pass `includeCancels: true` to see cancellations, for example to clear an
 alert you already showed (match `references[].identifier` against the
 `id` you stored). Pass `includeNonActual: true` to see everything.
@@ -103,10 +109,14 @@ final points = (await sky.client.points(place)).value;
 points.forecastZone;   // NwsZoneRef forecast/AKZ844
 points.countyZone;     // NwsZoneRef county/AKC090
 
+final mine = {points.forecastZone?.id, points.countyZone?.id};
 final affected = ak.alerts.where(
-  (a) => a.affectedZoneIds.contains(points.forecastZone?.id),
+  (a) => a.affectedZoneIds.any(mine.contains),
 );
 ```
+
+Check both zones. Most alerts list forecast zones, but some, flash
+flood warnings among them, list county zones only.
 
 ### Wireless Emergency Alerts
 
