@@ -1,10 +1,10 @@
-/// Sun calculations and US National Weather Service data for a location,
-/// combined into one report.
+/// Sun and moon calculations and US National Weather Service data for a
+/// location, combined into one report.
 ///
-/// The sun half runs on-device and works anywhere on Earth. The weather
+/// The sun and moon run on-device and work anywhere on Earth. The weather
 /// half comes from `api.weather.gov`, which covers the United States and
 /// its territories only; elsewhere the weather half reports
-/// [WeatherStatus.unavailable] and the sun half is unaffected.
+/// [WeatherStatus.unavailable] and the sun and moon are unaffected.
 ///
 /// ```dart
 /// final sky = Sky(
@@ -17,6 +17,7 @@
 /// );
 ///
 /// print(report.sun.dayLength);
+/// print(report.moon?.phase);
 /// print(report.weather.current?.temperatureF);
 /// ```
 ///
@@ -35,7 +36,9 @@ export 'src/errors.dart'
         SkyError,
         TimeoutError;
 export 'src/models/geo.dart' show GeoArea, GeoAreaType, GeoPoint, GeoPolygon;
+export 'src/models/moon_day.dart' show MoonDay, MoonDayKind, MoonPhase;
 export 'src/models/sky_location.dart' show SkyLocation, kCoordinatePrecision;
+export 'src/models/sky_position.dart' show SkyPosition;
 export 'src/models/sky_report.dart' show SkyReport;
 export 'src/models/sun_day.dart' show SunDay, SunDayKind;
 export 'src/models/weather.dart'
@@ -54,6 +57,7 @@ export 'src/models/weather.dart'
         WeatherResult,
         WeatherStatus;
 export 'src/models/zone.dart' show NwsZone, NwsZoneRef;
+export 'src/moon/lunar_position.dart' show LunarPosition;
 export 'src/nws/nws_client.dart'
     show
         NwsClient,

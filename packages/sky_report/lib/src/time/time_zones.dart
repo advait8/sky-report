@@ -119,16 +119,30 @@ DateTime startOfLocalDayUtc({
   required int month,
   required int day,
   required String zone,
-}) {
+}) =>
+    localTimeUtc(DateTime.utc(year, month, day), zone);
+
+/// The UTC instant of [hour] o'clock in [zone] on the calendar date [date].
+///
+/// Only [date]'s year, month and day are read. An unknown [zone] is UTC.
+DateTime localTimeUtc(DateTime date, String zone, {int hour = 0}) {
   ensureTimeZonesInitialised();
   final tz.Location location;
   try {
     location = tz.getLocation(zone);
   } on tz.LocationNotFoundException {
-    return DateTime.utc(year, month, day);
+    return DateTime.utc(date.year, date.month, date.day, hour);
   }
-  return tz.TZDateTime(location, year, month, day).toUtc();
+  return tz.TZDateTime(location, date.year, date.month, date.day, hour).toUtc();
 }
+
+/// The UTC half-open interval covering the local calendar day [date].
+///
+/// 23 or 25 hours long where the clocks change.
+(DateTime, DateTime) localDayUtc(DateTime date, String zone) => (
+      localTimeUtc(date, zone),
+      localTimeUtc(DateTime.utc(date.year, date.month, date.day + 1), zone),
+    );
 
 /// The local calendar date, as a UTC-midnight [DateTime], for an instant.
 ///

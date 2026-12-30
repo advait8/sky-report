@@ -21,7 +21,8 @@ final report = await sky.report(
 
 report.sun.dayLength;                  // 4:25:00
 report.weather.current?.temperatureF;  // -2.0
-report.toLocal(report.sun.sunrise!);   // 10:29 local to Fairbanks
+report.moon?.phase;                    // MoonPhase.waningCrescent
+report.toLocal(report.sun.sunrise!);   // 10:28 local to Fairbanks
 ```
 
 <p align="center">
@@ -32,11 +33,11 @@ report.toLocal(report.sun.sunrise!);   // 10:29 local to Fairbanks
 
 ## The two halves fail independently
 
-Sun data is computed on-device and works anywhere on Earth. Weather comes
+Sun and moon data are computed on-device and work anywhere on Earth. Weather comes
 from `api.weather.gov`, which covers the United States and its
 territories only. Outside that, the weather half reports
-`WeatherStatus.unavailable` with a typed reason and the sun half is
-unaffected — nothing throws.
+`WeatherStatus.unavailable` with a typed reason and the sun and moon
+are unaffected — nothing throws.
 
 Every `DateTime` returned is UTC. `report.toLocal()` renders in the
 *location's* zone, because the device's zone is the wrong one whenever
@@ -54,10 +55,10 @@ the NWS value is trusted.
 the documented 404. A 200 is not on its own proof of coverage.
 
 **Day length pairs an arc, not a calendar day.** Fairbanks on the June
-solstice sets at 00:48 and rises again at 02:56 *on the same calendar
+solstice sets at 00:47 and rises again at 02:57 *on the same calendar
 day*; that sunset closes the previous day's arc. Pairing by calendar
 containment reports the longest day of the year as zero. It gives
-21 h 51 m, against the almanac's 21 h 49 m.
+21 h 50 m, against the almanac's 21 h 49 m.
 
 **Polar days are a named kind, not a null.** `SunDayKind` distinguishes
 `polarNight`, `midnightSun`, `riseOnly` and `setOnly`, and the app shows
@@ -70,8 +71,8 @@ Checked against published almanac values, not just self-consistency:
 
 | Location | Date | This library | Almanac |
 |---|---|---|---|
-| Fairbanks | 2026-12-21 | 3 h 42 m, rise 10:57 | 3 h 41 m, rise 10:58 |
-| Fairbanks | 2026-06-21 | 21 h 51 m | 21 h 49 m |
+| Fairbanks | 2026-12-21 | 3 h 41 m, rise 10:58 | 3 h 41 m, rise 10:58 |
+| Fairbanks | 2026-06-21 | 21 h 50 m | 21 h 49 m |
 | Utqiaġvik | sun returns | 2027-01-23 | 22–23 Jan |
 
 ## Running it
@@ -79,7 +80,7 @@ Checked against published almanac values, not just self-consistency:
 ```sh
 # Library
 cd packages/sky_report
-dart pub get && dart analyze && dart test     # 103 tests
+dart pub get && dart analyze && dart test
 
 # App
 cd sample/sky_report_sample

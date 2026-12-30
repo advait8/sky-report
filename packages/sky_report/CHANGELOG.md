@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3.0
+
+Moon data, computed on-device like the sun, and more accurate sun times.
+Every 0.2.0 API still works, but sun *values* change slightly; see below.
+
+### Moon
+
+- `SkyReport.moon` and `Sky.moonFor` return a `MoonDay`: phase name,
+  position in the cycle, illuminated fraction, waxing or waning, moonrise and
+  moonset for the local day, and the next ones when the day has none.
+- New enums `MoonPhase` (eight phases) and `MoonDayKind` (`normal`,
+  `neverRises`, `neverSets`, `onlyRise`, `onlySet`).
+- `moonrise` and `moonset` are the events inside the local calendar day, so
+  the moonset can be the earlier of the two. A new, quarter or full moon is
+  named on the local day that contains it.
+- `Sky.moonPositionAt` and `Sky.sunPositionAt` give altitude and azimuth at
+  any instant, as a `SkyPosition`. `LunarPosition` is the calculator behind
+  the moon's, and `SolarPosition` gains `positionAt` and `azimuthAt`.
+- `SkyReport.moon` is null when decoding JSON that 0.2.0 wrote.
+- No new dependency. The weather half and its failure handling are unchanged.
+
+### Behaviour change: sun times are more accurate
+
+`SolarPosition` now uses Meeus's solar theory instead of NOAA's shorter
+approximation. Against Swiss Ephemeris, 0.2.0's sunrise and sunset were
+typically 2.4 minutes out in Anchorage and 5.3 in Utqiaġvik, and up to 35
+minutes at the edge of the polar night. They are now within a minute.
+
+- Sunrise, sunset, civil twilight, solar noon and day length move by up to a
+  few minutes, and more at the edges of polar night and midnight sun.
+- Those edges can move by a day. At Utqiaġvik in 2026 the sun now returns on
+  22 January rather than 23, and the midnight sun starts on 11 May rather
+  than 12.
+
 ## 0.2.0
 
 What an emergency-alerts screen needs from the NWS alert feed. Every

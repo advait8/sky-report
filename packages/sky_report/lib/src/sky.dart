@@ -5,16 +5,21 @@ import 'package:http/http.dart' as http;
 
 import 'cache/sky_cache.dart';
 import 'errors.dart';
+import 'models/moon_day.dart';
 import 'models/sky_location.dart';
+import 'models/sky_position.dart';
 import 'models/sky_report.dart';
 import 'models/sun_day.dart';
 import 'models/weather.dart';
+import 'moon/lunar_position.dart';
+import 'moon/moon_calculator.dart';
 import 'nws/nws_client.dart';
 import 'nws/nws_parsers.dart';
+import 'sun/solar_position.dart';
 import 'sun/sun_calculator.dart';
 import 'time/time_zones.dart';
 
-/// Combined sun and weather data for a location.
+/// Combined sun, moon and weather data for a location.
 ///
 /// One instance can serve many locations; it holds no per-location state
 /// beyond the cache. Call [close] when done if you did not supply your
@@ -61,12 +66,12 @@ class Sky {
 
   /// Produces a full report for [location].
   ///
-  /// The sun half is always populated. The weather half degrades on its
-  /// own: a failing forecast does not suppress the alerts, and a point
-  /// outside NWS coverage still gets sun data.
+  /// The sun and moon are always populated. The weather half degrades on
+  /// its own: a failing forecast does not suppress the alerts, and a point
+  /// outside NWS coverage still gets sun and moon data.
   ///
-  /// [date] overrides the local day the sun is computed for; it defaults
-  /// to today at the location.
+  /// [date] overrides the local day the sun and moon are computed for; it
+  /// defaults to today at the location.
   Future<SkyReport> report(SkyLocation location, {DateTime? date}) async {
     final now = _clock().toUtc();
 
@@ -93,7 +98,9 @@ class Sky {
       timeZone: zone,
     );
 
-    final sun = _sunFor(resolved, zone, date ?? localDateOf(now, zone));
+    final day = date ?? localDateOf(now, zone);
+    final sun = _sunFor(resolved, zone, day);
+    final moon = _moonFor(resolved, zone, day, now);
 
     final weather = points == null
         ? WeatherResult.unavailable(
@@ -105,6 +112,7 @@ class Sky {
     return SkyReport(
       location: resolved,
       sun: sun,
+      moon: moon,
       weather: weather,
       generatedAt: now,
     );
@@ -123,7 +131,35 @@ class Sky {
     return _sunFor(location, zone, day);
   }
 
-  /// Fetches weather for [location] without computing sun data.
+  /// Computes moon data for [location] on [date]. Synchronous and offline.
+  ///
+  /// [date] is interpreted as for [sunFor]. The phase and illumination are
+  /// for right now when that date is today at the location, and for local
+  /// noon otherwise; `MoonDay.instant` says which moment was used.
+  MoonDay moonFor(SkyLocation location, [DateTime? date]) {
+    final zone = location.timeZone ??
+        resolveTimeZone(lat: location.lat, lon: location.lon);
+    final now = _clock().toUtc();
+    return _moonFor(location, zone, date ?? localDateOf(now, zone), now);
+  }
+
+  /// Where the sun is in the sky at [location]. Synchronous and offline.
+  ///
+  /// [instant] defaults to now. Unlike the date passed to [sunFor], it is a
+  /// real point in time.
+  SkyPosition sunPositionAt(SkyLocation location, [DateTime? instant]) =>
+      SolarPosition(latitude: location.lat, longitude: location.lon)
+          .positionAt(instant ?? _clock());
+
+  /// Where the moon is in the sky at [location]. Synchronous and offline.
+  ///
+  /// [instant] defaults to now. Unlike the date passed to [moonFor], it is
+  /// a real point in time.
+  SkyPosition moonPositionAt(SkyLocation location, [DateTime? instant]) =>
+      LunarPosition(latitude: location.lat, longitude: location.lon)
+          .positionAt(instant ?? _clock());
+
+  /// Fetches weather for [location] without computing sun or moon data.
   Future<WeatherResult> weatherFor(SkyLocation location) async {
     final now = _clock().toUtc();
     try {
@@ -170,6 +206,14 @@ class Sky {
 
   SunDay _sunFor(SkyLocation location, String zone, DateTime date) =>
       SunCalculator(location: location, zone: zone).forDate(date);
+
+  MoonDay _moonFor(
+    SkyLocation location,
+    String zone,
+    DateTime date,
+    DateTime now,
+  ) =>
+      MoonCalculator(location: location, zone: zone).forDate(date, now: now);
 
   /// Runs the four independent weather calls concurrently and assembles
   /// whatever came back.

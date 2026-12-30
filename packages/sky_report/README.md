@@ -1,6 +1,6 @@
 # sky_report
 
-Sun calculations and US National Weather Service data for a location,
+Sun and moon calculations and US National Weather Service data for a location,
 combined into one result.
 
 Pure Dart — no Flutter imports, runs under `dart test`.
@@ -19,17 +19,66 @@ report.sun.dayLength;                  // 3:41:00
 report.sun.kind;                       // SunDayKind.normal
 report.weather.current?.temperatureF;  // 9.0
 report.weather.alerts;                 // sorted by severity, then onset
-report.toLocal(report.sun.sunrise!);   // 10:26 local to Fairbanks
+report.toLocal(report.sun.sunrise!);   // 10:58 local to Fairbanks
+report.moon?.phase;                    // MoonPhase.waxingGibbous
+report.moon?.illuminatedFraction;      // 0.93
 ```
 
-The two halves fail independently. Sun data is computed on-device and is
-always present; weather may be fresh, stale or unavailable, and says
+The two halves fail independently. Sun and moon data are computed on-device
+and are always present; weather may be fresh, stale or unavailable, and says
 which.
 
 ```dart
 final sun = sky.sunFor(location, date);       // synchronous, offline
+final moon = sky.moonFor(location, date);     // synchronous, offline
 final weather = await sky.weatherFor(location); // weather only
 ```
+
+## Moon
+
+`report.moon` is a `MoonDay` for the same local day as `report.sun`. All
+times are UTC; `report.toLocal` converts them.
+
+| Field | Meaning |
+|---|---|
+| `phase` | One of eight `MoonPhase` names, for the day. |
+| `phaseFraction` | Position in the cycle, 0 to 1: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. |
+| `illuminatedFraction` | How much of the disc is lit, 0 to 1. |
+| `isWaxing`, `isWaning` | Whether the lit part is growing or shrinking. |
+| `instant` | The moment those fractions describe: now for today, local noon for any other date. |
+| `principalPhaseAt` | When the new, quarter or full moon happens, on a day that has one. |
+| `moonrise`, `moonset` | The first of each inside the local calendar day, or null. |
+| `kind` | `normal`, `neverRises`, `neverSets`, `onlyRise`, `onlySet`. |
+| `nextMoonrise`, `nextMoonset` | The next one after today, when today has none. |
+
+It is null only in a report you built yourself without one, or decoded from
+JSON that 0.2.0 wrote.
+
+Three things differ from the sun:
+
+- **Moonset can come before moonrise.** Both are the events inside the
+  calendar day, as almanacs list them. An evening moonrise is followed by a
+  moonset on the *next* day. (`SunDay` instead pairs each sunrise with the
+  sunset that follows it.)
+- **`onlyRise` and `onlySet` are ordinary.** The moon rises about 50 minutes
+  later each day, so about once a month, everywhere, a day has no moonrise,
+  and another has no moonset.
+- **"Full moon" lasts one local day**, the one that contains the exact
+  moment, as on a printed calendar. The nights either side are gibbous even
+  though the disc still looks full; use `illuminatedFraction` to draw it.
+
+### Placing the sun and moon in a sky
+
+```dart
+final moon = sky.moonPositionAt(location);          // now
+final sun = sky.sunPositionAt(location, instant);   // or any instant
+moon.altitude;   // degrees above the horizon, negative below
+moon.azimuth;    // degrees clockwise from true north
+```
+
+Altitudes are for the centre of the disc without refraction, so at moonrise
+and sunrise they read about −0.8°, not zero. The moon's are corrected for
+parallax.
 
 ## Alerts
 
@@ -197,28 +246,34 @@ transition days where the local day is really 23 or 25 hours long.
 
 At high latitude near the June solstice the sun sets shortly after local
 midnight and rises again the same morning. Fairbanks on 2026-06-21 has a
-sunset at 00:48 and a sunrise at 02:56 **on the same calendar day**.
+sunset at 00:47 and a sunrise at 02:57 **on the same calendar day**.
 
-The 00:48 sunset closes the *previous* day's arc. So `dayLength` pairs
+The 00:47 sunset closes the *previous* day's arc. So `dayLength` pairs
 each sunrise with the sunset that *follows* it, which may land after
-local midnight — giving 21 h 51 m, matching the published almanac. Pairing
+local midnight — giving 21 h 50 m, matching the published almanac. Pairing
 by calendar containment instead would report a negative span and render
 the longest day of the year as zero.
 
 ## Accuracy
 
-Event times come from a NOAA solar-position model with bisected horizon
-crossings, cross-checked against `package:daylight` and published almanac
-values:
+Sun and moon positions follow Jean Meeus, *Astronomical Algorithms*, and
+rise and set times are where those positions cross the horizon. The tests
+compare every event of 2026 in Anchorage, Utqiaġvik, Juneau, Kodiak and Guam
+with Swiss Ephemeris: moonrise and moonset agree within 30 seconds, sunrise
+and sunset within a minute, and new, quarter and full moons within three
+minutes. Against published almanac values:
 
 | Location | Date | This package | Almanac |
 |---|---|---|---|
-| Fairbanks | 2026-12-21 | 3 h 42 m, rise 10:57 | 3 h 41 m, rise 10:58 |
-| Fairbanks | 2026-06-21 | 21 h 51 m | 21 h 49 m |
+| Fairbanks | 2026-12-21 | 3 h 41 m, rise 10:58 | 3 h 41 m, rise 10:58 |
+| Fairbanks | 2026-06-21 | 21 h 50 m | 21 h 49 m |
 | Utqiaġvik | sun returns | 2027-01-23 | 22–23 Jan |
 
-`package:daylight` agrees to within ~30 s wherever it is reliable, and is
-used directly for the `DayType` enum that distinguishes the midnight sun
+Real refraction varies with the weather, so an observed rise or set can be
+minutes away from any computed one, most of all where the sun or moon skims
+the horizon.
+
+`package:daylight` is used for the `DayType` enum that distinguishes the midnight sun
 from the polar night. It is not used for event *times* because it solves
 sunrise and sunset independently, which at the edge of the polar night
 can yield a sunset with no sunrise, and because it pins events to the UTC
@@ -294,8 +349,8 @@ Emergency Alerts, NOAA Weather Radio, local media and weather.gov.
 
 See the [NWS API documentation](https://www.weather.gov/documentation/services-web-api).
 
-Sun calculations are derived from NOAA's General Solar Position
-Calculations and `package:daylight`, and are astronomical estimates: they
+Sun and moon calculations are derived from Jean Meeus, *Astronomical
+Algorithms*, and `package:daylight`, and are astronomical estimates: they
 do not account for local terrain, which matters in a valley or a fjord.
 
 ## Testing
@@ -311,7 +366,8 @@ committed under `test/fixtures/` — 13 locations spanning every US time
 zone, including the three that do not observe DST (Phoenix, Honolulu,
 San Juan) and both sides of the antimeridian (Guam, American Samoa).
 Statewide Alaska alerts, a zone and a point in it were recorded on
-2026-12-30. **No test touches the network.**
+2026-12-30. Astronomy reference values come from Swiss Ephemeris.
+**No test touches the network.**
 
 To re-record the fixtures, see `tool/`.
 

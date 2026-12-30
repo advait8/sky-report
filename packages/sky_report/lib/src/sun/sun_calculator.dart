@@ -18,9 +18,8 @@
 ///
 /// So event *times* come from [SolarPosition], which derives a single
 /// continuous altitude curve and bisects its horizon crossings. That is
-/// self-consistent by construction, agrees with `daylight` to within
-/// ~30 s wherever `daylight` is reliable, and is closer to the almanac at
-/// high latitude. The continuous-day *classification* still maps from
+/// self-consistent by construction, and stays within a minute of Swiss
+/// Ephemeris at every latitude tested. The continuous-day *classification* still maps from
 /// `daylight`'s `DayType` enum value, as the spec requires — and never
 /// from its `isNoChange`/`hasSunrise`/`hasSunset` flags, which are
 /// identical for `allDay` and `allNight`.

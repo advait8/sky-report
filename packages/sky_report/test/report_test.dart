@@ -88,6 +88,36 @@ void main() {
       expect(report.sun.dayLength, greaterThan(Duration.zero));
     });
 
+    test('the moon is there whatever happens to the weather', () async {
+      final place = SkyLocation(lat: 39.74, lon: -104.99);
+      final healthy = await skyFor(FakeNws('denver')).report(place);
+      final failing = await skyFor(
+        FakeNws('denver')
+          ..queue('/points/', <FakeResponse>[const FakeResponse(404)]),
+      ).report(place);
+
+      expect(healthy.weather.status, WeatherStatus.fresh);
+      expect(failing.weather.status, WeatherStatus.unavailable);
+      expect(failing.weather.error, isA<OutOfCoverageError>());
+      expect(healthy.moon, isNotNull);
+      expect(failing.moon, healthy.moon);
+      expect(healthy.moon!.date, healthy.sun.date);
+      expect(healthy.moon!.instant, healthy.generatedAt);
+    });
+
+    test('a report round-trips its moon, and 0.2.0 JSON still decodes',
+        () async {
+      final report = await skyFor(FakeNws('denver'))
+          .report(SkyLocation(lat: 39.74, lon: -104.99));
+      final json = report.toJson();
+      expect(SkyReport.fromJson(json).moon, report.moon);
+
+      json.remove('moon'); // what 0.2.0 wrote
+      final old = SkyReport.fromJson(json);
+      expect(old.moon, isNull);
+      expect(old.sun, report.sun);
+    });
+
     test('American Samoa gets sun data and no weather', () async {
       final fake = FakeNws('pagopago');
       final report = await skyFor(fake)

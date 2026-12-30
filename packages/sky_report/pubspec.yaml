@@ -1,9 +1,9 @@
 name: sky_report
 description: >-
-  Sunrise, sunset and day length worldwide, with US National Weather Service
-  forecasts, observations and alerts in one report. Handles polar night and
+  Sun and moon rise, set, phase and position worldwide, with US National
+  Weather Service forecasts and alerts in one report. Handles polar night and
   midnight sun. Pure Dart.
-version: 0.2.0
+version: 0.3.0
 
 repository: https://github.com/advait8/sky-report
 issue_tracker: https://github.com/advait8/sky-report/issues
