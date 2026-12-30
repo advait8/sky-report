@@ -229,6 +229,61 @@ void main() {
     });
   });
 
+  group('alert details', () {
+    final original = Uri.parse(
+        'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.example.001.1');
+
+    WeatherAlert detailed({AlertResponse response = AlertResponse.prepare}) =>
+        buildAlert(
+          response: response,
+          // 13:00 AKST on the report's own day.
+          sent: DateTime.utc(2026, 12, 4, 22),
+          url: original,
+        );
+
+    Future<void> expand(WidgetTester tester, WeatherAlert alert) async {
+      geocoding.results = <Place>[fairbanks];
+      sky.result = buildReport(alerts: <WeatherAlert>[alert]);
+      await tester.pumpWidget(wrap());
+      await tester.enterText(find.byType(TextField), 'Fairbanks');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Winter Storm Warning'),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('Winter Storm Warning'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows the recommended action, issued time and original link',
+        (tester) async {
+      await expand(tester, detailed());
+
+      expect(find.text('Recommended action: Prepare'), findsOneWidget);
+      // Local to Fairbanks (13:00 AKST), not UTC (22:00). Matched as a
+      // prefix because intl puts a narrow no-break space before PM.
+      expect(find.textContaining('Issued 1:00'), findsOneWidget);
+      expect(find.text('Original alert on api.weather.gov'), findsOneWidget);
+      expect(find.widgetWithText(SelectableText, original.toString()),
+          findsOneWidget);
+    });
+
+    testWidgets('a response of None recommends nothing', (tester) async {
+      await expand(tester, detailed(response: AlertResponse.none));
+      expect(find.textContaining('Recommended action'), findsNothing);
+    });
+
+    testWidgets('an alert without the new fields shows no empty rows',
+        (tester) async {
+      await expand(tester, buildAlert());
+      expect(find.textContaining('Recommended action'), findsNothing);
+      expect(find.textContaining('Issued'), findsNothing);
+      expect(find.byType(SelectableText), findsNothing);
+    });
+  });
+
   group('accessibility', () {
     testWidgets('renders in dark theme', (tester) async {
       geocoding.results = <Place>[fairbanks];
