@@ -3,6 +3,9 @@
 library;
 
 import '../errors.dart';
+import 'deep_equality.dart';
+import 'geo.dart';
+import 'zone.dart';
 
 /// How current the weather data is.
 enum WeatherStatus {
@@ -81,6 +84,138 @@ enum AlertCertainty {
 
   /// Parses a CAP certainty string, defaulting to [unknown].
   static AlertCertainty parse(String? raw) => _byName(values, raw, unknown);
+}
+
+/// CAP `msgType`: what this message does to the alert it describes.
+enum AlertMessageType {
+  /// A new alert.
+  alert,
+
+  /// Replaces one or more earlier messages, listed in
+  /// `WeatherAlert.references`.
+  update,
+
+  /// Cancels one or more earlier messages, listed in
+  /// `WeatherAlert.references`.
+  cancel,
+
+  /// Acknowledges receipt. Not normally seen from NWS.
+  ack,
+
+  /// Rejects a message. Not normally seen from NWS.
+  error,
+
+  /// Not stated, or a value we did not recognise.
+  unknown;
+
+  /// Parses a CAP message type, defaulting to [unknown].
+  static AlertMessageType parse(String? raw) => _byName(values, raw, unknown);
+}
+
+/// CAP `status`: whether the message is real.
+enum AlertStatus {
+  /// Actionable by all targeted recipients. The only status a public app
+  /// should normally show.
+  actual,
+
+  /// For exercise participants only.
+  exercise,
+
+  /// Network or system messages. Not about any hazard.
+  system,
+
+  /// Technical testing only. NWS sends a routine "Test Message" this way.
+  test,
+
+  /// A preliminary template. Not normally seen from NWS.
+  draft,
+
+  /// Not stated, or a value we did not recognise.
+  unknown;
+
+  /// Parses a CAP status, defaulting to [unknown].
+  static AlertStatus parse(String? raw) => _byName(values, raw, unknown);
+}
+
+/// CAP `category`. NWS weather alerts are almost always [met].
+enum AlertCategory {
+  /// Geophysical, including landslides and tsunamis.
+  geo,
+
+  /// Meteorological, including floods.
+  met,
+
+  /// General emergency and public safety.
+  safety,
+
+  /// Law enforcement, military, homeland and local or private security.
+  security,
+
+  /// Rescue and recovery.
+  rescue,
+
+  /// Fire suppression and rescue.
+  fire,
+
+  /// Medical and public health.
+  health,
+
+  /// Pollution and other environmental.
+  env,
+
+  /// Public and private transportation.
+  transport,
+
+  /// Utility, telecommunication and other non-transport infrastructure.
+  infra,
+
+  /// Chemical, biological, radiological, nuclear or high-yield explosive.
+  cbrne,
+
+  /// Other events.
+  other,
+
+  /// Not stated, or a value we did not recognise.
+  unknown;
+
+  /// Parses a CAP category, defaulting to [unknown].
+  static AlertCategory parse(String? raw) => _byName(values, raw, unknown);
+}
+
+/// CAP `responseType`: the action the issuer recommends.
+enum AlertResponse {
+  /// Take shelter in place.
+  shelter,
+
+  /// Relocate as instructed.
+  evacuate,
+
+  /// Make preparations.
+  prepare,
+
+  /// Execute a pre-planned activity.
+  execute,
+
+  /// Avoid the subject event.
+  avoid,
+
+  /// Attend to information sources.
+  monitor,
+
+  /// Evaluate the information in this message.
+  assess,
+
+  /// The event no longer poses a threat.
+  allClear,
+
+  /// No action recommended.
+  none,
+
+  /// Not stated, or a value we did not recognise.
+  unknown;
+
+  /// Parses a CAP response type, defaulting to [unknown].
+  static AlertResponse parse(String? raw) => _byName(values, raw, unknown);
 }
 
 T _byName<T extends Enum>(List<T> values, String? raw, T fallback) {
@@ -399,10 +534,72 @@ class ForecastPeriod {
       '${temperature?.toStringAsFixed(0)}°${temperatureUnit ?? ''})';
 }
 
+/// An earlier message that an update or cancel refers to.
+class AlertReference {
+  /// Creates an [AlertReference].
+  const AlertReference({
+    required this.identifier,
+    this.sender,
+    this.sent,
+    this.url,
+  });
+
+  /// CAP identifier of the earlier message, the `urn:oid:` form. Compare
+  /// with `WeatherAlert.id`.
+  final String identifier;
+
+  /// Sender of the earlier message, e.g. `w-nws.webmaster@noaa.gov`.
+  final String? sender;
+
+  /// When the earlier message was sent, in UTC.
+  final DateTime? sent;
+
+  /// The earlier message on api.weather.gov, when NWS gave one.
+  final Uri? url;
+
+  /// JSON representation.
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'identifier': identifier,
+        'sender': sender,
+        'sent': sent?.toIso8601String(),
+        'url': url?.toString(),
+      };
+
+  /// Rebuilds an [AlertReference] from [json].
+  factory AlertReference.fromJson(Map<String, dynamic> json) {
+    final sent = json['sent'] as String?;
+    final url = json['url'] as String?;
+    return AlertReference(
+      identifier: json['identifier'] as String,
+      sender: json['sender'] as String?,
+      sent: sent == null ? null : DateTime.parse(sent).toUtc(),
+      url: url == null ? null : Uri.tryParse(url),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is AlertReference &&
+      other.identifier == identifier &&
+      other.sender == sender &&
+      other.sent == sent &&
+      other.url == url;
+
+  @override
+  int get hashCode => Object.hash(identifier, sender, sent, url);
+
+  @override
+  String toString() => 'AlertReference($identifier)';
+}
+
 /// An active NWS alert.
 ///
 /// Every event type is kept, not only winter ones: a rip current
 /// statement, a flood warning and a blizzard warning all arrive here.
+///
+/// [headline], [description] and [instruction] are exactly as NWS sent
+/// them, including its hard line wraps. [raw] holds every property
+/// untouched, for a "what the feed sends" view.
 class WeatherAlert {
   /// Creates a [WeatherAlert].
   const WeatherAlert({
@@ -419,9 +616,26 @@ class WeatherAlert {
     this.onset,
     this.ends,
     this.expires,
+    this.sent,
+    this.url,
+    this.web,
+    this.messageType = AlertMessageType.unknown,
+    this.status = AlertStatus.unknown,
+    this.category = AlertCategory.unknown,
+    this.response = AlertResponse.unknown,
+    this.sender,
+    this.references = const <AlertReference>[],
+    this.affectedZones = const <NwsZoneRef>[],
+    this.ugcCodes = const <String>[],
+    this.sameCodes = const <String>[],
+    this.eventCode = const <String, List<String>>{},
+    this.parameters = const <String, List<String>>{},
+    this.geometry,
+    this.raw,
   });
 
-  /// CAP identifier, stable across updates to the same alert.
+  /// CAP identifier, the `urn:oid:` form. Each update gets a new one; the
+  /// earlier ids are listed in [references].
   final String id;
 
   /// Event name, e.g. `Winter Storm Warning`.
@@ -436,13 +650,13 @@ class WeatherAlert {
   /// How confident the office is that it will happen.
   final AlertCertainty certainty;
 
-  /// One-line headline, usually including the valid period.
+  /// One-line headline, usually including the valid period. Verbatim.
   final String? headline;
 
-  /// Full prose description.
+  /// Full prose description. Verbatim, including hard line wraps.
   final String? description;
 
-  /// What the public should do. Often null.
+  /// What the public should do. Often null. Verbatim.
   final String? instruction;
 
   /// Affected area in prose, e.g. `Coastal Broward County`.
@@ -451,7 +665,8 @@ class WeatherAlert {
   /// Issuing office, e.g. `NWS Fairbanks AK`.
   final String? senderName;
 
-  /// When the event begins, in UTC. Null when not stated.
+  /// When the event begins, in UTC. Falls back to the `effective` time
+  /// when NWS gives no onset. Null when neither is stated.
   final DateTime? onset;
 
   /// When the event ends, in UTC. Null when not stated.
@@ -459,6 +674,80 @@ class WeatherAlert {
 
   /// When the alert message expires, in UTC.
   final DateTime? expires;
+
+  /// When the message was issued, in UTC. CAP `sent`, falling back to
+  /// `effective`.
+  final DateTime? sent;
+
+  /// This message on api.weather.gov: `@id`, or the feature `id`. Link to
+  /// it as the original.
+  final Uri? url;
+
+  /// The `web` link NWS includes. Currently always
+  /// `http://www.weather.gov`, not a page for this alert.
+  final Uri? web;
+
+  /// Whether this is a new alert, an update or a cancellation.
+  final AlertMessageType messageType;
+
+  /// Whether this is a real alert or a test, exercise or system message.
+  final AlertStatus status;
+
+  /// CAP category. `met` for weather.
+  final AlertCategory category;
+
+  /// The action NWS recommends, e.g. [AlertResponse.evacuate].
+  final AlertResponse response;
+
+  /// Sender address, e.g. `w-nws.webmaster@noaa.gov`.
+  final String? sender;
+
+  /// Earlier messages this one updates or cancels, oldest first as NWS
+  /// lists them.
+  final List<AlertReference> references;
+
+  /// Zones the alert covers, from `affectedZones`.
+  final List<NwsZoneRef> affectedZones;
+
+  /// UGC zone codes, e.g. `AKZ795`, from `geocode.UGC`.
+  final List<String> ugcCodes;
+
+  /// SAME / FIPS codes, e.g. `002013`, from `geocode.SAME`.
+  final List<String> sameCodes;
+
+  /// Event codes by scheme, from `eventCode`, e.g.
+  /// `{'SAME': ['BZW'], 'NationalWeatherService': ['BZW']}`.
+  final Map<String, List<String>> eventCode;
+
+  /// CAP parameters, from `parameters`: `NWSheadline`, `VTEC`,
+  /// `BLOCKCHANNEL`, `WEAHandling`, `expiredReferences` and others.
+  /// Values are lists, as NWS sends them.
+  final Map<String, List<String>> parameters;
+
+  /// The drawn warning polygon. Null when the alert is defined only by
+  /// zones, which is most alerts; fetch [affectedZones] for an outline.
+  final GeoArea? geometry;
+
+  /// Every `properties` field exactly as NWS sent it.
+  final Map<String, dynamic>? raw;
+
+  /// Zone ids from [affectedZones], e.g. `['AKZ795']`.
+  List<String> get affectedZoneIds =>
+      affectedZones.map((NwsZoneRef z) => z.id).toList(growable: false);
+
+  /// VTEC strings from [parameters]. Empty for non-VTEC products.
+  List<String> get vtec => parameters['VTEC'] ?? const <String>[];
+
+  /// `BLOCKCHANNEL` from [parameters]: channels this message must **not**
+  /// be sent on, any of `EAS`, `NWEM` and `CMAS`. CMAS is Wireless
+  /// Emergency Alerts, so a message that does not block it may have
+  /// already reached phones directly.
+  List<String> get blockChannels =>
+      parameters['BLOCKCHANNEL'] ?? const <String>[];
+
+  /// `WEAHandling` from [parameters], e.g. `['Imminent Threat']`. Present
+  /// on messages flagged for Wireless Emergency Alerts.
+  List<String> get weaHandling => parameters['WEAHandling'] ?? const <String>[];
 
   /// [ends] when present, otherwise [expires].
   DateTime? get effectiveEnd => ends ?? expires;
@@ -494,14 +783,56 @@ class WeatherAlert {
         'onset': onset?.toIso8601String(),
         'ends': ends?.toIso8601String(),
         'expires': expires?.toIso8601String(),
+        'sent': sent?.toIso8601String(),
+        'url': url?.toString(),
+        'web': web?.toString(),
+        'messageType': messageType.name,
+        'status': status.name,
+        'category': category.name,
+        'response': response.name,
+        'sender': sender,
+        'references': references.map((AlertReference r) => r.toJson()).toList(),
+        'affectedZones':
+            affectedZones.map((NwsZoneRef z) => z.toJson()).toList(),
+        'ugcCodes': ugcCodes,
+        'sameCodes': sameCodes,
+        'eventCode': eventCode,
+        'parameters': parameters,
+        'geometry': geometry?.toGeoJson(),
+        'raw': raw,
       };
 
   /// Rebuilds a [WeatherAlert] from [json].
+  ///
+  /// Reads 0.1.0 JSON too: every field added since then is optional and
+  /// takes its constructor default when absent.
   factory WeatherAlert.fromJson(Map<String, dynamic> json) {
     DateTime? parse(String k) {
       final raw = json[k] as String?;
       return raw == null ? null : DateTime.parse(raw).toUtc();
     }
+
+    Uri? uri(String k) {
+      final raw = json[k] as String?;
+      return raw == null ? null : Uri.tryParse(raw);
+    }
+
+    List<T> objects<T>(String k, T Function(Map<String, dynamic>) build) =>
+        List<T>.unmodifiable(((json[k] as List<dynamic>?) ?? const <dynamic>[])
+            .cast<Map<String, dynamic>>()
+            .map(build));
+
+    List<String> strings(String k) => List<String>.unmodifiable(
+        ((json[k] as List<dynamic>?) ?? const <dynamic>[]).cast<String>());
+
+    Map<String, List<String>> lists(String k) =>
+        Map<String, List<String>>.unmodifiable(
+          ((json[k] as Map<String, dynamic>?) ?? const <String, dynamic>{}).map(
+              (String key, dynamic value) => MapEntry<String, List<String>>(
+                  key,
+                  List<String>.unmodifiable(
+                      (value as List<dynamic>).cast<String>()))),
+        );
 
     return WeatherAlert(
       id: json['id'] as String,
@@ -517,6 +848,22 @@ class WeatherAlert {
       onset: parse('onset'),
       ends: parse('ends'),
       expires: parse('expires'),
+      sent: parse('sent'),
+      url: uri('url'),
+      web: uri('web'),
+      messageType: AlertMessageType.parse(json['messageType'] as String?),
+      status: AlertStatus.parse(json['status'] as String?),
+      category: AlertCategory.parse(json['category'] as String?),
+      response: AlertResponse.parse(json['response'] as String?),
+      sender: json['sender'] as String?,
+      references: objects('references', AlertReference.fromJson),
+      affectedZones: objects('affectedZones', NwsZoneRef.fromJson),
+      ugcCodes: strings('ugcCodes'),
+      sameCodes: strings('sameCodes'),
+      eventCode: lists('eventCode'),
+      parameters: lists('parameters'),
+      geometry: GeoArea.fromGeoJson(json['geometry']),
+      raw: json['raw'] as Map<String, dynamic>?,
     );
   }
 
@@ -535,7 +882,23 @@ class WeatherAlert {
       other.senderName == senderName &&
       other.onset == onset &&
       other.ends == ends &&
-      other.expires == expires;
+      other.expires == expires &&
+      other.sent == sent &&
+      other.url == url &&
+      other.web == web &&
+      other.messageType == messageType &&
+      other.status == status &&
+      other.category == category &&
+      other.response == response &&
+      other.sender == sender &&
+      deepEquals(other.references, references) &&
+      deepEquals(other.affectedZones, affectedZones) &&
+      deepEquals(other.ugcCodes, ugcCodes) &&
+      deepEquals(other.sameCodes, sameCodes) &&
+      deepEquals(other.eventCode, eventCode) &&
+      deepEquals(other.parameters, parameters) &&
+      other.geometry == geometry &&
+      deepEquals(other.raw, raw);
 
   @override
   int get hashCode => Object.hashAll(<Object?>[
@@ -552,6 +915,22 @@ class WeatherAlert {
         onset,
         ends,
         expires,
+        sent,
+        url,
+        web,
+        messageType,
+        status,
+        category,
+        response,
+        sender,
+        deepHash(references),
+        deepHash(affectedZones),
+        deepHash(ugcCodes),
+        deepHash(sameCodes),
+        deepHash(eventCode),
+        deepHash(parameters),
+        geometry,
+        deepHash(raw),
       ]);
 
   @override

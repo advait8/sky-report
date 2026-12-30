@@ -13,6 +13,7 @@ import '../cache/sky_cache.dart';
 import '../errors.dart';
 import '../models/sky_location.dart';
 import '../models/weather.dart';
+import '../models/zone.dart';
 import 'nws_parsers.dart';
 
 /// Default base URI for the NWS API.
@@ -32,6 +33,22 @@ const Duration kObservationTtl = Duration(minutes: 10);
 /// How long active alerts stay fresh. Short, because an alert appearing
 /// late is the failure that matters.
 const Duration kAlertsTtl = Duration(minutes: 5);
+
+/// How long a zone (name and outline) stays fresh. Zone boundaries change
+/// a few times a year at most, so this matches [kPointsTtl].
+const Duration kZoneTtl = Duration(days: 7);
+
+/// Zone types `GET /zones/{type}/{zoneId}` accepts.
+const Set<String> kNwsZoneTypes = <String>{
+  'land',
+  'marine',
+  'forecast',
+  'public',
+  'coastal',
+  'offshore',
+  'fire',
+  'county',
+};
 
 /// Per-request timeout.
 const Duration kRequestTimeout = Duration(seconds: 10);
@@ -61,6 +78,16 @@ class NwsPayload {
 
   /// Whether this came from the cache after a network failure.
   final bool fromCache;
+}
+
+extension _Parse on NwsPayload {
+  /// Parses [body], keeping provenance.
+  Timestamped<T> parsed<T>(T Function(Map<String, dynamic>) parse) =>
+      Timestamped<T>(
+        parse(body),
+        retrievedAt: retrievedAt,
+        fromCache: fromCache,
+      );
 }
 
 /// A parsed value together with the provenance of the bytes it came from.
@@ -183,7 +210,14 @@ class NwsClient {
   }
 
   /// Fetches active alerts for a point.
-  Future<Timestamped<List<WeatherAlert>>> alerts(SkyLocation location) async {
+  ///
+  /// Tests, exercises and cancellations are dropped unless asked for; see
+  /// [parseAlerts].
+  Future<Timestamped<List<WeatherAlert>>> alerts(
+    SkyLocation location, {
+    bool includeNonActual = false,
+    bool includeCancels = false,
+  }) async {
     final payload = await _getJson(
       _baseUri.resolve('/alerts/active').replace(
         queryParameters: <String, String>{'point': location.coordinateKey},
@@ -192,11 +226,73 @@ class NwsClient {
       freshFor: kAlertsTtl,
       endpoint: '/alerts/active',
     );
-    return Timestamped<List<WeatherAlert>>(
-      parseAlerts(payload.body),
-      retrievedAt: payload.retrievedAt,
-      fromCache: payload.fromCache,
+    return payload.parsed((Map<String, dynamic> body) => parseAlerts(
+          body,
+          includeNonActual: includeNonActual,
+          includeCancels: includeCancels,
+        ));
+  }
+
+  /// Fetches every active alert for a state or marine area, e.g. `AK`.
+  ///
+  /// [area] is a two-letter state, territory or marine area code, and is
+  /// upper-cased; anything else throws [ArgumentError]. Cached under
+  /// `alerts:area:{AREA}` for [kAlertsTtl]. Filtering works as in
+  /// [alerts].
+  Future<Timestamped<List<WeatherAlert>>> alertsForArea(
+    String area, {
+    bool includeNonActual = false,
+    bool includeCancels = false,
+  }) async {
+    final code = area.trim().toUpperCase();
+    if (!RegExp(r'^[A-Z]{2}$').hasMatch(code)) {
+      throw ArgumentError.value(
+          area, 'area', 'expected a two-letter state or marine area code');
+    }
+    final payload = await _getJson(
+      _baseUri.resolve('/alerts/active').replace(
+        queryParameters: <String, String>{'area': code},
+      ),
+      cacheKey: 'alerts:area:$code',
+      freshFor: kAlertsTtl,
+      endpoint: '/alerts/active',
     );
+    return payload.parsed((Map<String, dynamic> body) => parseAlerts(
+          body,
+          includeNonActual: includeNonActual,
+          includeCancels: includeCancels,
+        ));
+  }
+
+  /// Fetches a zone's name and outline from `/zones/{type}/{zoneId}`.
+  ///
+  /// [type] defaults to `forecast`, the type of the zones alerts list in
+  /// `affectedZones`; use `county` for an id like `AKC090`. Pass
+  /// `alert.affectedZones[i].type` to follow an alert's own reference.
+  /// Throws [ArgumentError] for an id that is not of the form `AKZ795`
+  /// or a type NWS does not serve. Cached under `zone:{type}:{id}` for
+  /// [kZoneTtl].
+  Future<Timestamped<NwsZone>> zone(
+    String zoneId, {
+    String type = 'forecast',
+  }) async {
+    final id = zoneId.trim().toUpperCase();
+    if (!RegExp(r'^[A-Z]{2}[CZ]\d{3}$').hasMatch(id)) {
+      throw ArgumentError.value(
+          zoneId, 'zoneId', 'expected a UGC zone id such as AKZ795');
+    }
+    if (!kNwsZoneTypes.contains(type)) {
+      throw ArgumentError.value(
+          type, 'type', 'expected one of ${kNwsZoneTypes.join(', ')}');
+    }
+    final payload = await _getJson(
+      _baseUri.resolve('/zones/$type/$id'),
+      cacheKey: 'zone:$type:$id',
+      freshFor: kZoneTtl,
+      endpoint: '/zones',
+    );
+    return payload
+        .parsed((Map<String, dynamic> body) => parseZone(body, type: type));
   }
 
   /// Fetches the station list for a gridpoint.

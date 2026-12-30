@@ -31,6 +31,94 @@ final sun = sky.sunFor(location, date);       // synchronous, offline
 final weather = await sky.weatherFor(location); // weather only
 ```
 
+## Alerts
+
+`report.weather.alerts` holds the active alerts for the point. Every event
+type is kept, not only winter ones. They are sorted by severity, then onset.
+
+For a whole state or marine area, use `alertsForArea`:
+
+```dart
+final ak = await sky.alertsForArea('AK');   // WeatherResult, never throws
+for (final alert in ak.alerts) { ... }
+```
+
+### What a `WeatherAlert` carries
+
+| Field | From the NWS feature | Notes |
+|---|---|---|
+| `id` | `properties.id` | The CAP identifier (`urn:oid:…`). Each update gets a new one. |
+| `url` | `properties['@id']`, else feature `id` | The message on api.weather.gov. Link to it as the original. |
+| `web` | `properties.web` | Currently always `http://www.weather.gov`. |
+| `sent` | `sent`, else `effective` | Issued time, UTC. |
+| `onset`, `ends`, `expires` | same | UTC. `onset` falls back to `effective`. |
+| `headline`, `description`, `instruction` | same | **Verbatim**: NWS's hard line wraps, blank lines and double spaces are kept. |
+| `messageType` | `messageType` | `alert`, `update`, `cancel`. |
+| `status` | `status` | `actual`, `test`, `exercise`, `system`, `draft`. |
+| `references` | `references` | The earlier messages an update or cancel replaces. |
+| `category`, `response` | same | `response` is the recommended action, e.g. `evacuate`, `shelter`, `allClear`. |
+| `sender`, `senderName` | same | |
+| `eventCode` | `eventCode` | e.g. `{'SAME': ['BZW'], 'NationalWeatherService': ['BZW']}`. |
+| `parameters` | `parameters` | Every CAP parameter as a list of strings. Shortcuts: `vtec`, `blockChannels`, `weaHandling`. |
+| `affectedZones`, `affectedZoneIds` | `affectedZones` | Zone references (`forecast/AKZ795`, `county/CAC053`). |
+| `ugcCodes`, `sameCodes` | `geocode.UGC`, `geocode.SAME` | |
+| `geometry` | feature `geometry` | A `GeoArea` of polygons in lat/lon (GeoJSON order is lon, lat). **Null for most alerts**, which are defined by zones only. |
+| `raw` | `properties` | Every property exactly as sent, for a "what the feed sends" view. |
+
+`toJson`/`fromJson` carry all of it, including `raw` and `geometry`.
+JSON written by 0.1.0 still decodes; the newer fields take defaults.
+
+### Tests, exercises and cancellations
+
+`parseAlerts`, `NwsClient.alerts`, `NwsClient.alertsForArea` and
+`Sky.alertsForArea` drop messages marked `Test`, `Exercise`, `System` or
+`Draft`, and `Cancel` messages, by default. NWS sends a routine
+"Test Message" that would otherwise show up as an alert. A message with a
+missing or unrecognised status is **kept**: on a safety feed, wrongly
+hiding a real warning is the worse mistake.
+
+Pass `includeCancels: true` to see cancellations, for example to clear an
+alert you already showed (match `references[].identifier` against the
+`id` you stored). Pass `includeNonActual: true` to see everything.
+
+### Outlines for zone-only alerts
+
+Most alerts have no polygon. To draw one, fetch its zones:
+
+```dart
+for (final ref in alert.affectedZones) {
+  final zone = await sky.client.zone(ref.id, type: ref.type);
+  zone.value.geometry;   // GeoArea, usually a MultiPolygon on the coast
+}
+```
+
+Zones are cached for 7 days.
+
+### Matching saved places to alerts
+
+`/points` already says which zones a point is in:
+
+```dart
+final points = (await sky.client.points(place)).value;
+points.forecastZone;   // NwsZoneRef forecast/AKZ844
+points.countyZone;     // NwsZoneRef county/AKC090
+
+final affected = ak.alerts.where(
+  (a) => a.affectedZoneIds.contains(points.forecastZone?.id),
+);
+```
+
+### Wireless Emergency Alerts
+
+A phone may already have sounded an alert through Wireless Emergency
+Alerts (WEA, called CMAS in CAP). The feed carries some signs of this.
+`blockChannels` lists the channels a message must **not** go out on, so a
+message that does not block `CMAS` may have reached phones.
+`weaHandling` (e.g. `['Imminent Threat']`) appears on messages flagged
+for WEA. On some of them, `parameters['CMAMtext']` holds the text sent
+to phones. These are hints, not delivery receipts. This package exposes
+them and leaves the decision to you.
+
 ## Coverage
 
 | Half | Coverage |
@@ -138,7 +226,9 @@ JSON, so any key-value store works.
 | `/points` and the station list | 7 days |
 | Forecast and hourly forecast | 30 minutes |
 | Station observations | 10 minutes |
-| Active alerts | 5 minutes |
+| Active alerts, per point (`alerts:{lat},{lon}`) | 5 minutes |
+| Active alerts, per area (`alerts:area:{AREA}`) | 5 minutes |
+| Zones (`zone:{type}:{id}`) | 7 days |
 
 A `Cache-Control: max-age` or `Expires` header **shorter** than these is
 honoured; a longer one never extends them.
@@ -181,8 +271,16 @@ with a contact address, and reserves the right to block clients that do
 not. Treat `userAgent` as required, not decorative.
 
 The API is provided without warranty and is not guaranteed to be
-available. **Do not present this data as an authoritative source for
-life-safety decisions** — link users to weather.gov for official warnings.
+available, timely or complete. **This package is not an official warning
+source.** It relays NWS alerts. It does not issue, check or guarantee
+delivery of them, and it can be minutes behind or simply down when it
+matters.
+
+If your app shows alerts, show the agency's own words. Use `headline`,
+`description` and `instruction` as they come, attribute them to the issuing
+office (`senderName`), and link to the original (`url`). Don't let your
+app become someone's only route to a warning: point people to Wireless
+Emergency Alerts, NOAA Weather Radio, local media and weather.gov.
 
 See the [NWS API documentation](https://www.weather.gov/documentation/services-web-api).
 
@@ -202,7 +300,8 @@ Tests run against real NWS payloads recorded on 2026-12-04/05 and
 committed under `test/fixtures/` — 13 locations spanning every US time
 zone, including the three that do not observe DST (Phoenix, Honolulu,
 San Juan) and both sides of the antimeridian (Guam, American Samoa).
-**No test touches the network.**
+Statewide Alaska alerts, a zone and a point in it were recorded on
+2026-12-30. **No test touches the network.**
 
 To re-record the fixtures, see `tool/`.
 

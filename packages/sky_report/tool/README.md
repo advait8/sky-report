@@ -7,13 +7,56 @@ Not part of the package. Nothing here is imported by `lib/`.
 Re-records the NWS payloads under `test/fixtures/`.
 
 ```sh
-python3 tool/record_fixtures.py
+python3 tool/record_fixtures.py               # every town, plus the area set
+python3 tool/record_fixtures.py --area-only   # just the area set
+python3 tool/record_fixtures.py --area-only --zone AKZ795
 ```
 
 Hits the live API once per location, trims the hourly forecast to 48
 periods and the station list to 4 entries to keep the fixtures
 reviewable, and writes one file per endpoint. Change the contact address
 in `UA` before running it.
+
+The area set is `/alerts/active?area=AK` as `ak_area_alerts_live.json`,
+one forecast zone (`zone_forecast_<ID>.json`), and `/points` for a point
+inside that zone (`zone_<ID>_points.json`). The script checks that the
+point's `forecastZone` matches the zone. Coastal zones can run to
+megabytes (AKZ323, Sitka, is 2 MB), so pass `--zone` to pick a small one.
+The committed set uses AKZ795, the Pribilof Islands: a 4-part
+MultiPolygon, 18 KB, recorded 2026-12-30.
+
+### `ak_area_alerts.json` (hand-assembled)
+
+One live snapshot rarely contains every message type the tests need. On
+2026-12-30, live AK had 10 alerts, all `Actual` and all zone-only. The
+previous week of AK history (`/alerts?area=AK`) had 197 messages and still
+no polygon, no Test or Exercise, and no `WEAHandling`. So
+`ak_area_alerts.json` combines real features, each copied unmodified,
+from these queries (all 2026-12-30):
+
+| Feature | Covers | Source |
+|---|---|---|
+| Blizzard Warning, Pribilof Islands (AKZ795) | zone-only, new `Alert`, matches the zone and points fixtures | `/alerts/active?area=AK` |
+| Winter Weather Advisory, SW Kenai Peninsula | `Update` with 2 references | `/alerts/active?area=AK` |
+| Wind Advisory, Sitka | `Update`, real double spaces in the text | `/alerts/active?area=AK` |
+| Winter Storm Warning, Haines | `Cancel`, response `AllClear` | `/alerts?area=AK&message_type=cancel` |
+| Ashfall Advisory, Big Island (HI) | ashfall; no AK ashfall in the week's history | `/alerts?event=Ashfall Advisory` |
+| Flash Flood Warning, Monterey County (CA) | `Polygon` geometry, county zones, `WEAHandling`, CMAS not blocked | `/alerts?limit=500` |
+| Test Message, Montgomery County (MD) | status `Test`, response `None` | `/alerts?limit=500` |
+
+No Extreme Cold Warning, ice-jam Flood Warning or Tsunami Warning was
+issued anywhere in the API's history window, and no Exercise and no
+MultiPolygon alert was issued anywhere. MultiPolygon is covered by the
+recorded zone and an inline test case, and Exercise by inline cases. To
+refresh, rerun those queries and pick the same kinds of message.
+
+### `alerts_v010_golden.json`
+
+What 0.1.0's `parseAlerts` returned for every `*_alerts.json` fixture,
+captured before any 0.2.0 change. The compatibility test checks that each
+0.1.0 field still parses to the same value. Do not regenerate it.
+
+### `mixed_alerts.json` (hand-assembled)
 
 The mixed-severity alert fixture (`mixed_alerts.json`) was assembled by
 hand from a nationwide `/alerts/active` sweep, picking up to two distinct

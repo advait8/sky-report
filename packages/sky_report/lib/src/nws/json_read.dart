@@ -20,6 +20,32 @@ String? asString(Object? value) {
   return trimmed.isEmpty ? null : trimmed;
 }
 
+/// Reads [value] as a string exactly as sent, treating blank as absent.
+///
+/// Unlike [asString] nothing is trimmed, so NWS's hard-wrapped alert
+/// text keeps every line break and space it was issued with.
+String? asVerbatimString(Object? value) {
+  if (value is! String) return null;
+  return value.trim().isEmpty ? null : value;
+}
+
+/// Reads [value] as a list of non-blank strings, or an empty list.
+List<String> asStringList(Object? value) => List<String>.unmodifiable(
+    (asList(value) ?? const <dynamic>[]).map(asString).whereType<String>());
+
+/// Reads a JSON object of string lists, such as CAP `parameters`, into an
+/// unmodifiable map. Entries whose value is not a list are skipped.
+Map<String, List<String>> asStringListMap(Object? value) {
+  final map = asMap(value);
+  if (map == null) return const <String, List<String>>{};
+  return Map<String, List<String>>.unmodifiable(<String, List<String>>{
+    for (final entry in map.entries)
+      if (entry.value is List<dynamic>)
+        entry.key: List<String>.unmodifiable(
+            (entry.value as List<dynamic>).whereType<String>()),
+  });
+}
+
 /// Reads [value] as a double, accepting a numeric string.
 double? asDouble(Object? value) {
   if (value is num) return value.toDouble();

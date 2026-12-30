@@ -1,0 +1,112 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "s": "https://schema.org/",
+   "geo": "http://www.opengis.net/ont/geosparql#",
+   "unit": "http://codes.wmo.int/common/unit/",
+   "@vocab": "https://api.weather.gov/ontology#",
+   "geometry": {
+    "@id": "s:GeoCoordinates",
+    "@type": "geo:wktLiteral"
+   },
+   "city": "s:addressLocality",
+   "state": "s:addressRegion",
+   "distance": {
+    "@id": "s:Distance",
+    "@type": "s:QuantitativeValue"
+   },
+   "bearing": {
+    "@type": "s:QuantitativeValue"
+   },
+   "value": {
+    "@id": "s:value"
+   },
+   "unitCode": {
+    "@id": "s:unitCode",
+    "@type": "@id"
+   },
+   "forecastOffice": {
+    "@type": "@id"
+   },
+   "forecastGridData": {
+    "@type": "@id"
+   },
+   "publicZone": {
+    "@type": "@id"
+   },
+   "county": {
+    "@type": "@id"
+   }
+  }
+ ],
+ "id": "https://api.weather.gov/points/57.17,-170.26",
+ "type": "Feature",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   -170.26,
+   57.17
+  ]
+ },
+ "properties": {
+  "@id": "https://api.weather.gov/points/57.17,-170.26",
+  "@type": "wx:Point",
+  "cwa": "AFC",
+  "type": "land",
+  "forecastOffice": "https://api.weather.gov/offices/AFC",
+  "gridId": "ALU",
+  "gridX": 454,
+  "gridY": 217,
+  "forecast": "https://api.weather.gov/gridpoints/ALU/454,217/forecast",
+  "forecastHourly": "https://api.weather.gov/gridpoints/ALU/454,217/forecast/hourly",
+  "forecastGridData": "https://api.weather.gov/gridpoints/ALU/454,217",
+  "observationStations": "https://api.weather.gov/gridpoints/ALU/454,217/stations",
+  "relativeLocation": {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -170.2808563,
+     57.1814188
+    ]
+   },
+   "properties": {
+    "city": "St. Paul",
+    "state": "AK",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 0
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 0
+    }
+   }
+  },
+  "forecastZone": "https://api.weather.gov/zones/forecast/AKZ795",
+  "county": "https://api.weather.gov/zones/county/AKC016",
+  "fireWeatherZone": "https://api.weather.gov/zones/fire/AKZ795",
+  "timeZone": "America/Anchorage",
+  "radarStation": null,
+  "astronomicalData": {
+   "sunrise": "2026-12-30T11:00:25-09:00",
+   "sunset": "2026-12-30T17:47:06-09:00",
+   "transit": "2026-12-30T14:23:46-09:00",
+   "civilTwilightBegin": "2026-12-30T10:11:12-09:00",
+   "civilTwilightEnd": "2026-12-30T18:36:19-09:00",
+   "nauticalTwilightBegin": "2026-12-30T09:20:22-09:00",
+   "nauticalTwilightEnd": "2026-12-30T19:27:09-09:00",
+   "astronomicalTwilightBegin": "2026-12-30T08:33:20-09:00",
+   "astronomicalTwilightEnd": "2026-12-30T20:14:12-09:00"
+  },
+  "nwr": {
+   "transmitter": "KJY73",
+   "sameCode": "002016",
+   "areaBroadcast": "https://api.weather.gov/radio/KJY73/broadcast",
+   "pointBroadcast": "https://api.weather.gov/points/57.17,-170.26/radio"
+  }
+ }
+}

@@ -1,0 +1,686 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "FeatureCollection",
+ "title": "Hand-assembled fixture: real NWS alert features, see tool/README.md",
+ "updated": "2026-12-30T20:47:08+00:00",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.813e29dd2af8866ab02211c04b9b748e8b035ab1.001.2",
+    "areaDesc": "Pribilof Islands",
+    "geocode": {
+     "SAME": [
+      "002016"
+     ],
+     "UGC": [
+      "AKZ795"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ795"
+    ],
+    "references": [],
+    "sent": "2026-12-30T03:47:00-09:00",
+    "effective": "2026-12-30T03:47:00-09:00",
+    "onset": "2026-12-31T01:00:00-09:00",
+    "expires": "2026-12-30T17:00:00-09:00",
+    "ends": "2027-01-01T01:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Blizzard Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Blizzard Warning issued December 30 at 3:47AM AKST until January 1 at 1:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Blizzard conditions expected. Total snow accumulations\nbetween 5 and 8 inches. Winds gusting as high as 75 mph.\n\n* WHERE...Pribilof Islands.\n\n* WHEN...From 1 AM Thursday to 1 AM AKST Friday.\n\n* IMPACTS...Travel could be very difficult. Widespread blowing snow\ncould significantly reduce visibility. Near whiteout conditions\npossible at times due to blowing snow.\n\n* ADDITIONAL DETAILS...Snowfall will begin before the strongest winds\narrive very early Thursday morning, around 1am AKST. By 3am AKST,\nvery strong easterly winds will initiate over the Pribilof Islands,\nwith gusts reaching as high as 75 mph. These conditions will\ncontinue through the day Thursday, with the strongest winds\nexpected around noontime. Blowing snow will reduce visibilities to\none-quarter mile or less at times, with whiteout conditions\npossible. Conditions are expected to improve overnight by early\nFriday morning as snowfall comes to an end, and winds diminish.",
+    "instruction": "A Blizzard Warning means severe winter weather conditions are\nexpected or occurring. Falling and blowing snow with strong winds and\npoor visibilities are likely. This will lead to whiteout conditions,\nmaking travel very hazardous. If you must travel, have a winter\nsurvival kit with you. If you get stranded, stay with your vehicle.\n\nPersons are urged to stay indoors until conditions improve. If you\nmust go outside, dress in layers. Several layers of clothes will keep\nyou warmer than a single heavy coat. Cover exposed skin to reduce\nyour risk of frostbite or hypothermia. Gloves, a scarf, and a hat\nwill keep you from losing your body heat.\n\nPersons should consider delaying all travel. Use extreme caution if\ntravel is absolutely necessary.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWALU"
+     ],
+     "WMOidentifier": [
+      "WWAK42 PAFC 301247"
+     ],
+     "NWSheadline": [
+      "BLIZZARD WARNING IN EFFECT FROM 1 AM THURSDAY TO 1 AM AKST FRIDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.PAFC.BZ.W.0019.261231T1000Z-270101T1000Z/"
+     ],
+     "eventEndingTime": [
+      "2027-01-01T01:00:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "BZW"
+     ],
+     "NationalWeatherService": [
+      "BZW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.e934b71acc370aecda85b0d2446ac40b68667c5e.003.1",
+    "areaDesc": "SW Kenai Peninsula",
+    "geocode": {
+     "SAME": [
+      "002122"
+     ],
+     "UGC": [
+      "AKZ722"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ722"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.78afdf2148941c906db112ac047e12eff7c7e54b.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T11:43:00-09:00"
+     },
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.66f00cbe788d5ef3941cf0de1fd5f6f0cf72df0d.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T03:01:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T05:06:00-09:00",
+    "effective": "2026-12-30T05:06:00-09:00",
+    "onset": "2026-12-30T11:00:00-09:00",
+    "expires": "2026-12-30T18:00:00-09:00",
+    "ends": "2026-12-31T11:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Winter Weather Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Anchorage AK",
+    "headline": "Winter Weather Advisory issued December 30 at 5:06AM AKST until December 31 at 11:00AM AKST by NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow expected. Total snow accumulations\nbetween 4 and 8 inches. Locally higher amounts possible on Homer\nBluff. Winds gusting as high as 30 mph. Highest gusts on Homer\nBluff.\n\n* WHERE...SW Kenai Peninsula, including Homer.\n\n* WHEN...From 11 AM this morning to 11 AM AKST Thursday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility. Near blizzard conditions at\ntimes are possible Wednesday evening through early Thursday morning\nin heavier snow.",
+    "instruction": "Slow down and use caution while traveling. For the latest road\nconditions call 5 1 1 or visit 511.alaska.gov.",
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWAER"
+     ],
+     "WMOidentifier": [
+      "WWAK41 PAFC 301406"
+     ],
+     "NWSheadline": [
+      "WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 11 AM THIS MORNING TO 11 AM AKST THURSDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.PAFC.WW.Y.0086.261230T2000Z-261231T2000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-31T11:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.603d338a2fd97dcdec5789d9735078a8d3e88277.003.1,2026-12-29T13:49:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WWY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.2be79b6007b30ec39a4b1870c6982208134302ca.001.1",
+    "areaDesc": "City and Borough of Sitka",
+    "geocode": {
+     "SAME": [
+      "002220"
+     ],
+     "UGC": [
+      "AKZ323"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ323"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d8305dd97a7a1306a16f77bc482d0c2108c6cc4b.003.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.d8305dd97a7a1306a16f77bc482d0c2108c6cc4b.003.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T08:28:00-09:00"
+     }
+    ],
+    "sent": "2026-12-30T11:45:00-09:00",
+    "effective": "2026-12-30T11:45:00-09:00",
+    "onset": "2026-12-30T11:45:00-09:00",
+    "expires": "2026-12-30T12:45:00-09:00",
+    "ends": "2026-12-30T12:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Wind Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Juneau AK",
+    "headline": "Wind Advisory issued December 30 at 11:45AM AKST until December 30 at 12:00PM AKST by NWS Juneau AK",
+    "description": "The strongest wind gusts have come to an end for the Sitka area with\nthe low moving further out into the Gulf.  Sustained winds 15 to 25\nmph with gusts up to 35 mph will continue through the afternoon.",
+    "instruction": null,
+    "response": "Execute",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWAJK"
+     ],
+     "WMOidentifier": [
+      "WWAK77 PAJK 302045"
+     ],
+     "NWSheadline": [
+      "WIND ADVISORY WILL EXPIRE AT NOON AKST TODAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.EXP.PAJK.WI.Y.0081.000000T0000Z-261230T2100Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T12:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d79e4951768cccf4666417b88005a70bdc42814c.002.1,2026-12-30T00:19:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "WIY"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a4d51623ced227d5f91539a6af235423e6f13d60.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a4d51623ced227d5f91539a6af235423e6f13d60.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.a4d51623ced227d5f91539a6af235423e6f13d60.001.1",
+    "areaDesc": "Haines Borough and Klukwan",
+    "geocode": {
+     "SAME": [
+      "002100"
+     ],
+     "UGC": [
+      "AKZ319"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/AKZ319"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f4f21020c047c555874dbb11211ca2a1e0a07bb7.002.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.f4f21020c047c555874dbb11211ca2a1e0a07bb7.002.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-29T02:46:00-09:00"
+     }
+    ],
+    "sent": "2026-12-29T09:04:00-09:00",
+    "effective": "2026-12-29T09:04:00-09:00",
+    "onset": "2026-12-29T09:04:00-09:00",
+    "expires": "2026-12-29T09:19:47-09:00",
+    "ends": "2026-12-29T15:00:00-09:00",
+    "status": "Actual",
+    "messageType": "Cancel",
+    "category": "Met",
+    "severity": "Minor",
+    "certainty": "Observed",
+    "urgency": "Past",
+    "event": "Winter Storm Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Juneau AK",
+    "headline": "The Winter Storm Warning has been cancelled.",
+    "description": "The Winter Storm Warning has been cancelled and is no longer in effect.",
+    "instruction": null,
+    "response": "AllClear",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WSWAJK"
+     ],
+     "WMOidentifier": [
+      "WWAK47 PAJK 291804"
+     ],
+     "NWSheadline": [
+      "WINTER STORM WARNING IS CANCELLED"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CAN.PAJK.WS.W.0023.000000T0000Z-261230T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-29T15:00:00-09:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.057402c95de5a41c9f3e5072e1d87524596f7fee.001.1,2026-12-28T21:01:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.63fd05dcbd42df2b25151e27e6c54427055173d8.001.1,2026-12-28T13:32:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.27c0f8e48957367879e7a99728d306b21641c9e7.001.1,2026-12-28T11:11:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.6a1f5ae63331d28f8daea3cddc7849be537bfe22.002.1,2026-12-28T08:36:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d7bb529c3216b959704fe8dec057d2a59e00b95f.002.1,2026-12-28T03:48:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.bc6a3d6f1273f2b48cb236c0b50b6157e92c414f.001.1,2026-12-27T23:26:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca573a26fe175e5dbafe17a4b3d5cc7a28c08a79.001.1,2026-12-27T18:59:00-09:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.6d34a94432b98e69a2c288e369e89098b06d6ffe.001.2,2026-12-27T09:39:00-09:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "WSW"
+     ],
+     "NationalWeatherService": [
+      "WSW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.34a49e166f2d4aa0e85faa79e52cdfd073ada8d5.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.34a49e166f2d4aa0e85faa79e52cdfd073ada8d5.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.34a49e166f2d4aa0e85faa79e52cdfd073ada8d5.001.1",
+    "areaDesc": "Big Island South; Big Island Southeast",
+    "geocode": {
+     "SAME": [
+      "015001"
+     ],
+     "UGC": [
+      "HIZ051",
+      "HIZ052"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/HIZ051",
+     "https://api.weather.gov/zones/forecast/HIZ052"
+    ],
+    "references": [],
+    "sent": "2026-12-28T07:53:00-10:00",
+    "effective": "2026-12-28T07:53:00-10:00",
+    "onset": "2026-12-28T07:53:00-10:00",
+    "expires": "2026-12-28T16:00:00-10:00",
+    "ends": "2026-12-28T16:00:00-10:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Ashfall Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Honolulu HI",
+    "headline": "Ashfall Advisory issued December 28 at 7:53AM HST until December 28 at 4:00PM HST by NWS Honolulu HI",
+    "description": "* WHAT...Episode 59 of the ongoing Halemaumau eruption at Kilauea\nVolcano began at 615 am this morning. A trace to less than a\nquarter of an inch of ashfall, along with Pele's hair, will be\npossible near and southwest to west of Halemaumau Crater, mainly\nover the Kau Desert but possibly as far as the communities of\nPahala, Wood Valley, Naalehu, and Ocean View.\n\n* WHERE...Big Island South and Big Island Southeast.\n\n* WHEN...Until 4 PM HST this afternoon.\n\n* IMPACTS...The public will be affected by a limited hazard extent.\nVarying levels of tephra, including ash, Pele's hair and other\nlightweight pumice may fall downwind of the eruption. These small\nparticles are eye and respiratory irritants, but will have low\nlevel impacts for most people.",
+    "instruction": "Limit exposure to tephra, especially if you have respiratory\nsensitivities. Wear a mask, gloves, eye protection, and long clothing\nwhen clearing ashfall. Close windows and doors. Cover and disconnect\nwater catchment systems to protect your water supply.",
+    "response": "Monitor",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWHFO"
+     ],
+     "WMOidentifier": [
+      "WWHW70 PHFO 281753"
+     ],
+     "NWSheadline": [
+      "ASHFALL ADVISORY IN EFFECT UNTIL 4 PM HST THIS AFTERNOON"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.NEW.PHFO.AF.Y.0009.261228T1753Z-261229T0200Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-28T16:00:00-10:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "AFY"
+     ]
+    },
+    "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8451df107c89bfa64c4b719189269f8ae3ff5512.001.1",
+    "replacedAt": "2026-12-28T13:36:00-10:00"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.02d1184ce8a0a165cc84c2b9a0b560066f673d8f.001.1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -121.47,
+       35.92
+      ],
+      [
+       -121.48,
+       35.93
+      ],
+      [
+       -121.48,
+       35.96
+      ],
+      [
+       -121.44,
+       35.98
+      ],
+      [
+       -121.42,
+       35.97
+      ],
+      [
+       -121.32,
+       35.97
+      ],
+      [
+       -121.3,
+       35.95
+      ],
+      [
+       -121.31,
+       35.9
+      ],
+      [
+       -121.32,
+       35.9
+      ],
+      [
+       -121.31,
+       35.87
+      ],
+      [
+       -121.32,
+       35.85
+      ],
+      [
+       -121.4,
+       35.87
+      ],
+      [
+       -121.4,
+       35.88
+      ],
+      [
+       -121.43,
+       35.88
+      ],
+      [
+       -121.44,
+       35.89
+      ],
+      [
+       -121.46,
+       35.89
+      ],
+      [
+       -121.48,
+       35.92
+      ],
+      [
+       -121.47,
+       35.92
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.02d1184ce8a0a165cc84c2b9a0b560066f673d8f.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.02d1184ce8a0a165cc84c2b9a0b560066f673d8f.001.1",
+    "areaDesc": "Monterey, CA",
+    "geocode": {
+     "SAME": [
+      "006053"
+     ],
+     "UGC": [
+      "CAC053"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/CAC053"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4e5af620eca6300e3fb515c1e12171ec09f89331.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.4e5af620eca6300e3fb515c1e12171ec09f89331.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-30T10:11:00-08:00"
+     }
+    ],
+    "sent": "2026-12-30T12:31:00-08:00",
+    "effective": "2026-12-30T12:31:00-08:00",
+    "onset": "2026-12-30T12:31:00-08:00",
+    "expires": "2026-12-30T14:45:00-08:00",
+    "ends": "2026-12-30T14:45:00-08:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Immediate",
+    "event": "Flash Flood Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "Flash Flood Warning issued December 30 at 12:31PM PST until December 30 at 2:45PM PST by NWS San Francisco CA",
+    "description": "FFWMTR\n\nThe National Weather Service in San Francisco has extended the\n\n* Flash Flood Warning for...\nThe Plaskett burn area in...\nSouth Central Monterey County in central California...\n\n* Until 245 PM PST.\n\n* At 1231 PM PST, Doppler radar and automated rain gauges indicated\nheavy rain falling over the Plaskett Burn Area. Flash flooding is\nongoing or expected to begin shortly. Excessive rainfall over the\nburn scar will result in debris flow moving through the Alder,\nPlaskett, and Prewitt Creeks. The debris flow can consist of rock,\nmud, vegetation and other loose materials.\n\nHAZARD...Life threatening flash flooding. Heavy rain producing\nflash flooding in and around the Plaskett Burn Area.\n\nSOURCE...Radar and automated gauges.\n\nIMPACT...Life threatening flash flooding of areas in and around the\nPlaskett Burn Area.\n\n* Some locations that will experience flash flooding include...\nGorda.",
+    "instruction": "Move away from recently burned areas. Life-threatening flooding of\ncreeks, and roads is likely. The heavy rains will likely trigger\nrockslides, mudslides, and debris flows in steep terrain. Impacted\nareas include locations along Los Burros Road, areas near Plaskett\nCreek Campground and structures along the Alder, Plaskett, and\nPrewitt Creeks.\n\nTurn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "FFWMTR"
+     ],
+     "WMOidentifier": [
+      "WGUS56 KMTR 302031"
+     ],
+     "flashFloodDetection": [
+      "RADAR AND GAUGE INDICATED"
+     ],
+     "flashFloodDamageThreat": [
+      "CONSIDERABLE"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.EXT.KMTR.FF.W.0011.000000T0000Z-261230T2245Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T14:45:00-08:00"
+     ],
+     "WEAHandling": [
+      "Imminent Threat"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a0888cbd7dcbf68b3102fa936954be70c9a2de60.001.1,2026-12-30T08:02:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3d9368103cc04a9531a9a8aac7c483a368847da9.001.1,2026-12-30T06:30:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.67905387ae0e611787fd4d8d0ac352827bda9ffc.001.1,2026-12-30T04:14:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9aa69103d7f54d30a06f443a4a76425244931bc5.001.1,2026-12-30T01:44:00-08:00"
+     ],
+     "CMAMtext": [
+      "NWS: FLASH FLOOD WARNING this area til 2:45 PM PST. Avoid flooded areas."
+     ],
+     "CMAMlongtext": [
+      "National Weather Service: A FLASH FLOOD WARNING is in effect for this area until 2:45 PM PST. This is a dangerous and life-threatening situation. Do not attempt to travel unless you are fleeing an area subject to flooding or under an evacuation order."
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "FFW"
+     ],
+     "NationalWeatherService": [
+      "FFW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0-KEEPALIVE-1661",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0-KEEPALIVE-1661",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0-KEEPALIVE-1661",
+    "areaDesc": "Montgomery",
+    "geocode": {
+     "SAME": [
+      "024031"
+     ],
+     "UGC": [
+      "MDC031"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/MDC031"
+    ],
+    "references": [],
+    "sent": "2026-12-30T20:45:50+00:00",
+    "effective": "2026-12-30T20:45:50+00:00",
+    "onset": null,
+    "expires": "2026-12-30T20:55:50+00:00",
+    "ends": null,
+    "status": "Test",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Unknown",
+    "certainty": "Unknown",
+    "urgency": "Unknown",
+    "event": "Test Message",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS",
+    "headline": null,
+    "description": "Monitoring message only. Please disregard.",
+    "instruction": "Monitoring message only. Please disregard.",
+    "response": "None",
+    "note": "This is only a test for monitoring of vital dissemination systems.",
+    "parameters": {
+     "AWIPSidentifier": [
+      "KEPWBC"
+     ],
+     "WMOidentifier": [
+      "NZUS91 KWBC 302045"
+     ],
+     "BLOCKCHANNEL": [
+      "CMAS",
+      "EAS",
+      "NWEM"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "TST"
+     ]
+    }
+   }
+  }
+ ]
+}

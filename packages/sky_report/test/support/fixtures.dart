@@ -1,8 +1,10 @@
 /// Fixture loading and a fake `api.weather.gov`.
 ///
-/// Every response here is a real payload recorded from NWS on
-/// 2026-12-04/05 and committed under `test/fixtures/`. No test touches
-/// the network.
+/// Every response here is a real payload recorded from NWS, on
+/// 2026-12-04/05 for the towns and 2026-12-30 for the Alaska area, zone
+/// and alert fixtures, and committed under `test/fixtures/`. Two alert
+/// fixtures (`mixed_alerts`, `ak_area_alerts`) are hand-assembled from
+/// real features; see `tool/README.md`. No test touches the network.
 library;
 
 import 'dart:convert';
@@ -154,7 +156,16 @@ class FakeNws {
     final path = url.path;
 
     if (path.startsWith('/points/')) return '${town}_points';
+    final area = url.queryParameters['area'];
+    if (path.startsWith('/alerts/active') && area != null) {
+      return _existing('${area.toLowerCase()}_area_alerts');
+    }
     if (path.startsWith('/alerts/active')) return '${town}_alerts';
+
+    final zone = RegExp(r'^/zones/([^/]+)/([^/]+)$').firstMatch(path);
+    if (zone != null) {
+      return _existing('zone_${zone.group(1)}_${zone.group(2)}');
+    }
     if (path.endsWith('/forecast/hourly')) return '${town}_forecast_hourly';
     if (path.endsWith('/forecast')) return '${town}_forecast';
     if (path.endsWith('/stations')) return '${town}_stations';
@@ -166,6 +177,11 @@ class FakeNws {
     }
     return null;
   }
+
+  /// [name] if a fixture by that name exists, so a missing one is a 404
+  /// rather than a crash.
+  static String? _existing(String name) =>
+      File('${fixturesDir.path}/$name.json').existsSync() ? name : null;
 
   /// Finds the recorded observation fixture for a station, if any.
   ///
