@@ -27,14 +27,14 @@ Future<void> main() async {
   try {
     for (final location in locations) {
       final report = await sky.report(location);
-      _printReport(report);
+      _printReport(sky, report);
     }
   } finally {
     sky.close();
   }
 }
 
-void _printReport(SkyReport report) {
+void _printReport(Sky sky, SkyReport report) {
   final sun = report.sun;
   final weather = report.weather;
 
@@ -71,6 +71,34 @@ void _printReport(SkyReport report) {
       'civil ${_time(report, sun.civilDawn)}–'
       '${_time(report, sun.civilDusk)}');
   print('           ${_change(sun.dayLengthChange)} vs yesterday');
+
+  // --- moon ---
+  final moon = report.moon;
+  if (moon != null) {
+    final lit = (moon.illuminatedFraction * 100).round();
+    print('  Moon     ${_phase(moon.phase)}, $lit% lit, '
+        '${moon.isWaxing ? 'waxing' : 'waning'}');
+    switch (moon.kind) {
+      case MoonDayKind.neverRises:
+        print('           below the horizon all day, '
+            'rises ${_dateTime(report, moon.nextMoonrise)}');
+      case MoonDayKind.neverSets:
+        print('           above the horizon all day, '
+            'sets ${_dateTime(report, moon.nextMoonset)}');
+      case MoonDayKind.onlyRise:
+        print('           rises ${_time(report, moon.moonrise)}, '
+            'sets ${_dateTime(report, moon.nextMoonset)}');
+      case MoonDayKind.onlySet:
+        print('           sets ${_time(report, moon.moonset)}, '
+            'rises ${_dateTime(report, moon.nextMoonrise)}');
+      case MoonDayKind.normal:
+        print('           rises ${_time(report, moon.moonrise)}, '
+            'sets ${_time(report, moon.moonset)}');
+    }
+  }
+  final moonNow = sky.moonPositionAt(report.location, report.generatedAt);
+  final sunNow = sky.sunPositionAt(report.location, report.generatedAt);
+  print('  Sky now  sun ${_position(sunNow)}   moon ${_position(moonNow)}');
 
   // --- weather ---
   switch (weather.status) {
@@ -133,6 +161,17 @@ String _date(SkyReport report, DateTime utc) {
   final local = report.toLocal(utc);
   return '${months[local.month - 1]} ${local.day}';
 }
+
+String _dateTime(SkyReport report, DateTime? utc) =>
+    utc == null ? '--' : '${_date(report, utc)} at ${_time(report, utc)}';
+
+/// `waxingGibbous` as `waxing gibbous`.
+String _phase(MoonPhase phase) => phase.name
+    .replaceAllMapped(RegExp('[A-Z]'), (Match m) => ' ${m[0]!.toLowerCase()}');
+
+String _position(SkyPosition p) =>
+    '${p.altitude.round()}° high at ${p.azimuth.round()}° '
+    '${degreesToCompass(p.azimuth)}';
 
 String _duration(Duration d) =>
     '${d.inHours}h ${(d.inMinutes % 60).toString().padLeft(2, '0')}m';

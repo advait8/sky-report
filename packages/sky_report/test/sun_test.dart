@@ -1,10 +1,14 @@
-/// Sun calculations, checked against published almanac values.
+/// Sun calculations, checked against published almanac values and against
+/// Swiss Ephemeris (see `moon_test.dart` for the source of the reference).
 ///
 /// These run offline and synchronously; no fixture or HTTP is involved.
 library;
 
 import 'package:sky_report/sky_report.dart';
+import 'package:sky_report/src/sun/sun_calculator.dart' show kArcPairingHorizon;
 import 'package:test/test.dart';
+
+import 'support/astronomy_reference.dart';
 
 /// Builds a calculator for a location in its own resolved zone.
 SunCalculator calculatorFor(double lat, double lon) {
@@ -126,15 +130,23 @@ void main() {
   });
 
   group('transition days', () {
-    test('2026-01-23 at Utqiaġvik is the first day the sun returns', () {
+    test('2026-01-22 at Utqiaġvik is the first day the sun returns', () {
       final calculator = calculatorFor(utqiagvik.$1, utqiagvik.$2);
-      final before = calculator.forDate(DateTime.utc(2026, 1, 22));
-      final transition = calculator.forDate(DateTime.utc(2026, 1, 23));
+      final before = calculator.forDate(DateTime.utc(2026, 1, 21));
+      final transition = calculator.forDate(DateTime.utc(2026, 1, 22));
 
       expect(before.kind, SunDayKind.polarNight);
       expect(transition.kind, SunDayKind.normal);
       expect(transition.sunrise, isNotNull);
       expect(transition.sunset, isNotNull);
+      // Swiss Ephemeris: rise 13:23:41, set 13:54:59.
+      expect(
+        transition.dayLength,
+        closeToDuration(
+          const Duration(minutes: 31, seconds: 18),
+          const Duration(minutes: 2),
+        ),
+      );
       // A sliver of a day: minutes, not hours.
       expect(transition.dayLength, lessThan(const Duration(hours: 1)));
       expect(transition.dayLength, greaterThan(Duration.zero));
@@ -142,9 +154,9 @@ void main() {
       expect(transition.sunset!.isAfter(transition.sunrise!), isTrue);
     });
 
-    test('2026-05-11 at Utqiaġvik rises without setting', () {
+    test('2026-05-10 at Utqiaġvik rises without setting', () {
       final sun = calculatorFor(utqiagvik.$1, utqiagvik.$2)
-          .forDate(DateTime.utc(2026, 5, 11));
+          .forDate(DateTime.utc(2026, 5, 10));
 
       expect(sun.kind, SunDayKind.riseOnly);
       expect(sun.sunrise, isNotNull);
@@ -166,7 +178,7 @@ void main() {
         ),
       );
       // Published almanac: sunrise 10:58, sunset 14:40 AKST.
-      expect(localHhmm(sun.sunrise!, fairbanks.$1, fairbanks.$2), '10:57');
+      expect(localHhmm(sun.sunrise!, fairbanks.$1, fairbanks.$2), '10:58');
       expect(localHhmm(sun.sunset!, fairbanks.$1, fairbanks.$2), '14:39');
     });
 
@@ -226,8 +238,8 @@ void main() {
       final sun =
           calculatorFor(adak.$1, adak.$2).forDate(DateTime.utc(2026, 12, 4));
       expect(sun.kind, SunDayKind.normal);
-      expect(localHhmm(sun.sunrise!, adak.$1, adak.$2), '09:35');
-      expect(localHhmm(sun.sunset!, adak.$1, adak.$2), '17:38');
+      expect(localHhmm(sun.sunrise!, adak.$1, adak.$2), '09:36');
+      expect(localHhmm(sun.sunset!, adak.$1, adak.$2), '17:37');
     });
 
     test('Guam keeps sunrise and sunset on the same local day', () {
@@ -301,6 +313,37 @@ void main() {
             reason: 'at ${town.$1},${town.$2}');
       }
     });
+  });
+
+  group('sunrise and sunset against Swiss Ephemeris', () {
+    for (final place in AstronomyReference.load().places) {
+      test('${place.name}, every local day of 2026', () {
+        final calculator = SunCalculator(
+          location: place.location,
+          zone: place.zone,
+        );
+        for (var i = 0; i < 365; i++) {
+          final date = DateTime.utc(2026, 1, 1 + i);
+          final sun = calculator.forDate(date);
+          final events = place.on(date, place.sun);
+          final rise = events.where((e) => e.isRising).firstOrNull;
+          // A sunset closes the arc its sunrise opened, up to 48 h later.
+          final set = rise == null
+              ? events.firstOrNull
+              : place.sun
+                  .where((e) =>
+                      !e.isRising &&
+                      e.time.isAfter(rise.time) &&
+                      e.time.difference(rise.time) < kArcPairingHorizon)
+                  .firstOrNull;
+
+          // Where the sun skims along the horizon, a hundredth of a degree
+          // is most of a minute.
+          expect(sun.sunrise, closeToTime(rise?.time, 60), reason: '$date');
+          expect(sun.sunset, closeToTime(set?.time, 60), reason: '$date');
+        }
+      });
+    }
   });
 
   group('SolarPosition', () {

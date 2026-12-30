@@ -72,3 +72,15 @@ assertions.
 ```sh
 dart run tool/verify_sun.dart
 ```
+
+## `astronomy_reference.py`
+
+Rewrites `test/fixtures/astronomy_reference.json`: every sunrise, sunset,
+moonrise and moonset of 2026 in five places, the principal moon phases, and
+sun and moon positions through the year, all from Swiss Ephemeris. Runs
+offline in about 20 seconds.
+
+```sh
+pip install pyswisseph==2.10.3.2
+python3 tool/astronomy_reference.py
+```
