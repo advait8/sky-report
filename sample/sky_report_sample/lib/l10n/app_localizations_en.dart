@@ -31,7 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyBody =>
-      'Sun times work anywhere on Earth. Weather comes from the US National Weather Service, so it covers the United States and its territories.';
+      'Sun and moon times work anywhere on Earth. Weather comes from the US National Weather Service, so it covers the United States and its territories.';
 
   @override
   String get searchingLabel => 'Searching for places';
@@ -131,6 +131,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String firstSunset(String date, String time) {
     return 'First sunset $date at $time';
+  }
+
+  @override
+  String get positionNowLabel => 'Position now';
+
+  @override
+  String positionAbove(int degrees, String direction) {
+    return '$degrees° above horizon, $direction';
+  }
+
+  @override
+  String positionBelow(int degrees) {
+    return '$degrees° below horizon';
+  }
+
+  @override
+  String get moonSectionTitle => 'Moon';
+
+  @override
+  String get moonriseLabel => 'Moonrise';
+
+  @override
+  String get moonsetLabel => 'Moonset';
+
+  @override
+  String get moonPhaseNew => 'New moon';
+
+  @override
+  String get moonPhaseWaxingCrescent => 'Waxing crescent';
+
+  @override
+  String get moonPhaseFirstQuarter => 'First quarter';
+
+  @override
+  String get moonPhaseWaxingGibbous => 'Waxing gibbous';
+
+  @override
+  String get moonPhaseFull => 'Full moon';
+
+  @override
+  String get moonPhaseWaningGibbous => 'Waning gibbous';
+
+  @override
+  String get moonPhaseLastQuarter => 'Last quarter';
+
+  @override
+  String get moonPhaseWaningCrescent => 'Waning crescent';
+
+  @override
+  String moonLitWaxing(int percent) {
+    return '$percent% lit, waxing';
+  }
+
+  @override
+  String moonLitWaning(int percent) {
+    return '$percent% lit, waning';
+  }
+
+  @override
+  String moonPhaseExact(String time) {
+    return 'Exact at $time';
+  }
+
+  @override
+  String get moonNeverRises => 'Below the horizon all day';
+
+  @override
+  String get moonNeverSets => 'Above the horizon all day';
+
+  @override
+  String get moonNoRise => 'No moonrise today';
+
+  @override
+  String get moonNoSet => 'No moonset today';
+
+  @override
+  String nextMoonrise(String date, String time) {
+    return 'Next moonrise $date at $time';
+  }
+
+  @override
+  String nextMoonset(String date, String time) {
+    return 'Next moonset $date at $time';
   }
 
   @override
@@ -243,7 +326,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherOutOfCoverage =>
-      'The National Weather Service only covers the United States and its territories. Sun times are still accurate.';
+      'The National Weather Service only covers the United States and its territories. Sun and moon times are still accurate.';
 
   @override
   String get weatherPartial => 'Some weather data could not be loaded.';

@@ -3,13 +3,14 @@
 One-screen Flutter app for the [`sky_report`](../../packages/sky_report) package: type a
 city, get everything the package knows about it.
 
-Sun times, current conditions, hourly and 7-day forecasts, and active
+Sun and moon times, moon phase, current conditions, hourly and 7-day forecasts, and active
 alerts — on one scrolling screen, in the city's own time zone.
 
 ## Screenshots
 
 Live data, captured on an iPhone 17 Pro simulator (iOS 26.5) and a
 Pixel 8 emulator (API 35).
+They predate the moon card, which sits below the sun.
 
 | iOS light | iOS dark |
 |---|---|
@@ -48,6 +49,8 @@ reach you.
 |---|---|
 | Sunrise, sunset, daylight, change vs yesterday, solar noon, civil twilight | On-device astronomy |
 | Polar night / midnight sun, and when the sun next returns or sets | On-device astronomy |
+| Moon phase, how much is lit, moonrise and moonset, and the next ones when today has none | On-device astronomy |
+| Where the sun and moon are in the sky now | On-device astronomy |
 | Temperature, feels-like, conditions, wind, humidity, station | NWS latest observation |
 | Next 24 hours | NWS hourly forecast |
 | 7-day forecast | NWS gridpoint forecast |
@@ -58,11 +61,11 @@ reach you.
 | Search | What it demonstrates |
 |---|---|
 | `Fairbanks` | Three real matches (Alaska, Wisconsin, Oregon) → the picker |
-| `Utqiagvik` | Polar night in winter, midnight sun in summer |
+| `Utqiagvik` | Polar night in winter, midnight sun in summer, and days when the moon never rises or never sets |
 | `Adak` | A town NWS reports the wrong time zone for; the package corrects it |
 | `Hagatna` | Guam — positive longitude, across the antimeridian |
 | `Pago Pago` | Southern hemisphere, and `/points` returning 200 with no grid |
-| `Paris` | Outside NWS coverage: sun times still work, weather says why |
+| `Paris` | Outside NWS coverage: sun and moon still work, weather says why |
 
 ## Architecture
 
@@ -91,8 +94,8 @@ options, loading, loaded, failure — and the screen switches exhaustively
 over it. Loading is a named state rather than something inferred from a
 pile of nulls, and the compiler catches a forgotten branch.
 
-Note that **unavailable weather is still a loaded state**. The sun half
-is computed on-device and cannot fail for network reasons, so there is
+Note that **unavailable weather is still a loaded state**. The sun and moon
+are computed on-device and cannot fail for network reasons, so there is
 always something to show; only an unexpected throw produces a failure
 screen.
 
@@ -108,7 +111,7 @@ implementing one method.
 
 Results are not restricted to US countries on purpose — searching
 `Paris` is the easiest way to see the out-of-coverage path, where sun
-times are still exact and the weather card explains itself.
+and moon times are still exact and the weather card explains itself.
 
 ## Accessibility
 
@@ -130,8 +133,8 @@ times are still exact and the weather card explains itself.
 flutter test
 ```
 
-34 tests: BLoC flow with `bloc_test`, and widget tests covering every
-state, each `SunDayKind`, the weather status banner, alerts, both
+45 tests: BLoC flow with `bloc_test`, and widget tests covering every
+state, each `SunDayKind` and `MoonDayKind`, the weather status banner, alerts, both
 themes, the 200% text scale, and the accessibility guidelines above.
 
 No test touches the network — both repositories are faked.

@@ -1,6 +1,6 @@
 # sky-report
 
-Sun calculations and US National Weather Service data for a location,
+Sun and moon calculations and US National Weather Service data for a location,
 combined into one result — plus a one-screen Flutter app that
 demonstrates it.
 
@@ -84,7 +84,7 @@ dart pub get && dart analyze && dart test
 
 # App
 cd sample/sky_report_sample
-flutter pub get && flutter analyze && flutter test   # 34 tests
+flutter pub get && flutter analyze && flutter test   # 45 tests
 flutter run --dart-define=CITY="Fairbanks, Alaska"
 ```
 

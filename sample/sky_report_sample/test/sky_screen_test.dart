@@ -40,6 +40,13 @@ void main() {
         ),
       );
 
+  /// Makes the screen tall enough that the lazily-built list creates every
+  /// card, so a missing card is missing rather than off screen.
+  void useTallScreen(WidgetTester tester) {
+    tester.view.physicalSize = const Size(1200, 7200);
+    addTearDown(tester.view.resetPhysicalSize);
+  }
+
   group('states', () {
     testWidgets('starts with guidance, not a blank screen', (tester) async {
       await tester.pumpWidget(wrap());
@@ -48,6 +55,7 @@ void main() {
     });
 
     testWidgets('searching a single match shows the report', (tester) async {
+      useTallScreen(tester);
       geocoding.results = <Place>[fairbanks];
       await tester.pumpWidget(wrap());
 
@@ -57,6 +65,7 @@ void main() {
 
       expect(find.text('Fairbanks, Alaska'), findsOneWidget);
       expect(find.text('Sun'), findsOneWidget);
+      expect(find.text('Moon'), findsOneWidget);
       expect(find.text('Now'), findsOneWidget);
       expect(find.text('7°F'), findsOneWidget);
     });
@@ -149,6 +158,95 @@ void main() {
     });
   });
 
+  group('moon presentation', () {
+    Future<void> showMoon(WidgetTester tester, MoonDay moon) async {
+      useTallScreen(tester);
+      geocoding.results = <Place>[fairbanks];
+      sky.result = buildReport(moon: moon);
+      await tester.pumpWidget(wrap());
+      await tester.enterText(find.byType(TextField), 'Fairbanks');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('names the phase, the lit share and the direction',
+        (tester) async {
+      await showMoon(tester, buildMoon());
+
+      expect(find.text('Moon'), findsOneWidget);
+      expect(find.text('Waning crescent'), findsOneWidget);
+      expect(find.text('16% lit, waning'), findsOneWidget);
+      expect(find.text('Position now'), findsNWidgets(2)); // sun and moon
+    });
+
+    testWidgets('gives the exact time on the day of a full moon',
+        (tester) async {
+      await showMoon(
+        tester,
+        buildMoon(
+          phase: MoonPhase.fullMoon,
+          phaseFraction: 0.499,
+          illuminatedFraction: 0.9996,
+          principalPhaseAt: DateTime.utc(2026, 12, 5, 3, 28),
+        ),
+      );
+
+      expect(find.text('Full moon'), findsOneWidget);
+      expect(find.text('100% lit, waxing'), findsOneWidget);
+      expect(find.textContaining('Exact at 6:28'), findsOneWidget);
+    });
+
+    testWidgets('lists the moonset first when it comes first',
+        (tester) async {
+      Offset at(String label) => tester.getTopLeft(find.text(label));
+
+      await showMoon(tester, buildMoon());
+      expect(at('Moonrise').dx, lessThan(at('Moonset').dx));
+
+      await tester.pumpWidget(const SizedBox());
+      await showMoon(
+        tester,
+        buildMoon(
+          moonrise: DateTime.utc(2026, 12, 5, 2),
+          moonset: DateTime.utc(2026, 12, 4, 17),
+        ),
+      );
+      expect(at('Moonset').dx, lessThan(at('Moonrise').dx));
+    });
+
+    for (final (kind, says, next) in <(MoonDayKind, String, String)>[
+      (MoonDayKind.neverRises, 'Below the horizon all day', 'Next moonrise'),
+      (MoonDayKind.neverSets, 'Above the horizon all day', 'Next moonset'),
+      (MoonDayKind.onlyRise, 'No moonset today', 'Next moonset'),
+      (MoonDayKind.onlySet, 'No moonrise today', 'Next moonrise'),
+    ]) {
+      testWidgets('${kind.name} says so and what comes next',
+          (tester) async {
+        await showMoon(tester, buildMoon(kind: kind));
+
+        expect(find.text(says), findsOneWidget);
+        expect(find.textContaining('$next Dec 6'), findsOneWidget);
+        expect(find.text('Moonrise'),
+            kind == MoonDayKind.onlyRise ? findsOneWidget : findsNothing);
+        expect(find.text('Moonset'),
+            kind == MoonDayKind.onlySet ? findsOneWidget : findsNothing);
+      });
+    }
+
+    testWidgets('fits at a 200% text scale', (tester) async {
+      useTallScreen(tester);
+      geocoding.results = <Place>[fairbanks];
+      sky.result = buildReport(moon: buildMoon(kind: MoonDayKind.onlySet));
+      await tester.pumpWidget(wrap(textScaler: const TextScaler.linear(2)));
+      await tester.enterText(find.byType(TextField), 'Fairbanks');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Moon'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('weather presentation', () {
     Future<void> show(WidgetTester tester, SkyReport report) async {
       geocoding.results = <Place>[fairbanks];
@@ -187,8 +285,9 @@ void main() {
       expect(find.textContaining('Last updated'), findsOneWidget);
     });
 
-    testWidgets('out of coverage still shows the sun section',
+    testWidgets('out of coverage still shows the sun and moon',
         (tester) async {
+      useTallScreen(tester);
       await show(tester, buildReport(status: WeatherStatus.unavailable));
 
       expect(find.text('Weather unavailable'), findsOneWidget);
@@ -197,6 +296,7 @@ void main() {
       // The half that does not need the network is still there.
       expect(find.text('Sun'), findsOneWidget);
       expect(find.text('Daylight'), findsOneWidget);
+      expect(find.text('Moon'), findsOneWidget);
       expect(find.text('Now'), findsNothing);
     });
 

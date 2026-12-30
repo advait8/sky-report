@@ -81,6 +81,7 @@ SkyReport buildReport({
   SkyError? error,
   CurrentConditions? current,
   String zone = 'America/Anchorage',
+  MoonDay? moon,
 }) {
   final generatedAt = DateTime.utc(2026, 12, 5, 1);
   return SkyReport(
@@ -115,6 +116,7 @@ SkyReport buildReport({
           ? DateTime.utc(2026, 8, 3, 10, 4)
           : null,
     ),
+    moon: moon ?? buildMoon(),
     weather: status == WeatherStatus.unavailable
         ? WeatherResult.unavailable(
             fetchedAt: generatedAt,
@@ -164,6 +166,33 @@ SkyReport buildReport({
             alerts: alerts,
           ),
     generatedAt: generatedAt,
+  );
+}
+
+/// Builds a moon for tests. The times are Fairbanks' on 2026-12-04.
+MoonDay buildMoon({
+  MoonDayKind kind = MoonDayKind.normal,
+  MoonPhase phase = MoonPhase.waningCrescent,
+  double phaseFraction = 0.87,
+  double illuminatedFraction = 0.16,
+  DateTime? principalPhaseAt,
+  DateTime? moonrise,
+  DateTime? moonset,
+}) {
+  final rises = kind == MoonDayKind.normal || kind == MoonDayKind.onlyRise;
+  final sets = kind == MoonDayKind.normal || kind == MoonDayKind.onlySet;
+  return MoonDay(
+    date: DateTime.utc(2026, 12, 4),
+    kind: kind,
+    instant: DateTime.utc(2026, 12, 5, 1),
+    phase: phase,
+    phaseFraction: phaseFraction,
+    illuminatedFraction: illuminatedFraction,
+    principalPhaseAt: principalPhaseAt,
+    moonrise: rises ? moonrise ?? DateTime.utc(2026, 12, 4, 14, 10) : null,
+    moonset: sets ? moonset ?? DateTime.utc(2026, 12, 4, 22, 13) : null,
+    nextMoonrise: rises ? null : DateTime.utc(2026, 12, 6, 16, 30),
+    nextMoonset: sets ? null : DateTime.utc(2026, 12, 6, 21, 15),
   );
 }
 
